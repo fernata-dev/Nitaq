@@ -261,3 +261,12 @@ def test_settings_page_api_and_key_handling(served, monkeypatch, tmp_path):
     assert d["key_set"] and d["key_hint"] == "…xxxx" and "AIza" not in json.dumps(d)     # the key never comes back
     assert req(port, "POST", "/api/agent/key/remove", {}, tok)[0] == 200
     assert json.loads(req(port, "GET", "/api/settings", headers=tok)[2])["key_set"] is False
+
+
+def test_doctor_runs_offline_and_never_prints_the_key(tmp_path, monkeypatch, capsys):
+    from nitaq import doctor
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza-secret-value-1234567890-abcdef")
+    assert doctor.main(tmp_path, net=False, color=False) == 0
+    out = capsys.readouterr().out
+    assert "Gemini key (agent)" in out and "saved" in out and "secret-value" not in out
+    assert "add --net" in out and "ok (HTTP" not in out              # offline unless --net

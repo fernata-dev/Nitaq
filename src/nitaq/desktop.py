@@ -89,6 +89,8 @@ def _native_window(url: str, home: Path) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from nitaq.doctor import use_bundled_certificates
+    use_bundled_certificates()                             # HTTPS (Gemini) from the packaged app on every OS
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv:                                               # the packaged app doubles as the `nitaq` command
         from nitaq.cli import main as cli_main

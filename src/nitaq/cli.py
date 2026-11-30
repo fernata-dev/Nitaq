@@ -8,7 +8,7 @@ from pathlib import Path
 
 from nitaq import __version__
 
-COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "agent", "gateway")
+COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "agent", "gateway", "doctor")
 
 
 def _home(a) -> Path:
@@ -157,6 +157,11 @@ def cmd_ui(a) -> int:
     return serve(_home(a), _project(a), a.port, not a.no_browser, getattr(a, "classic", False))
 
 
+def cmd_doctor(a) -> int:
+    from nitaq.doctor import main
+    return main(_home(a), a.net)
+
+
 def cmd_app(a) -> int:
     from nitaq.desktop import run
     return run(_home(a), native=not a.browser)
@@ -248,6 +253,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-browser", action="store_true", help="only print the link")
     s.add_argument("--classic", action="store_true", help="open the phone-style app instead of the control center")
     s.set_defaults(fn=cmd_ui)
+
+    s = sub.add_parser("doctor", help="check that everything Nitaq needs works on this computer")
+    common(s)
+    s.add_argument("--net", action="store_true", help="also check HTTPS to Gemini (certificates, proxy, internet)")
+    s.set_defaults(fn=cmd_doctor)
 
     s = sub.add_parser("app", help="the Nitaq desktop app: the control center in its own window (no terminal needed)")
     common(s)

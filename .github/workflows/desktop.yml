@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip
-      - run: pip install . "pyinstaller>=6.10"
+      - run: pip install . "pyinstaller>=6.10" certifi
       - if: runner.os != 'Linux'
         run: pip install "pywebview>=5"
       - name: macOS icon (.icns)
@@ -57,6 +57,14 @@ jobs:
             Windows) ./dist/Nitaq.exe --version && ./dist/Nitaq.exe scan fixtures/malicious_skill.md --fail-on high || test $? -eq 3 ;;
             macOS)   ./dist/Nitaq.app/Contents/MacOS/Nitaq --version && ./dist/Nitaq.app/Contents/MacOS/Nitaq scan fixtures/malicious_skill.md --fail-on high || test $? -eq 3 ;;
             Linux)   ./dist/nitaq-app --version && ./dist/nitaq-app scan fixtures/malicious_skill.md --fail-on high || test $? -eq 3 ;;
+          esac
+      - name: HTTPS works from the packaged app (Gemini reachable, certificates bundled)
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Windows) ./dist/Nitaq.exe doctor --net --no-color > doctor.txt; code=$?; cat doctor.txt; exit $code ;;
+            macOS)   ./dist/Nitaq.app/Contents/MacOS/Nitaq doctor --net --no-color ;;
+            Linux)   ./dist/nitaq-app doctor --net --no-color ;;
           esac
       - name: Package
         shell: bash

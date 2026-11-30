@@ -38,6 +38,7 @@ S = {
         "restored": "الصلاحيات رجعت عادية.", "restricted_now": "الصلاحيات اتخففت يدوي.",
         "no_key": "مفيش مفتاح Gemini. حطه في GEMINI_API_KEY أو شغّل: nitaq agent --set-key",
         "err": "خطأ", "bye": "مع السلامة.", "cleared": "المحادثة اتمسحت.",
+        "no_cert": "الجهاز مش قادر يتأكد من شهادة الأمان (HTTPS) بتاعة Gemini. شغّل nitaq doctor --net عشان تعرف السبب.",
         "no_net": "مفيش نت دلوقتي: الجهاز مش عارف يوصل لـ Gemini. اتأكد من الواي فاي وابعت الطلب تاني. (/scan و/skills شغالين من غير نت)",
         "help": ("الأوامر:\n"
                  "  /demo 1      العرض الأول: مقال بـ skill1 (نص مدسوس بيتكشف)\n"
@@ -112,6 +113,7 @@ S = {
         "restored": "Permissions are back to normal.", "restricted_now": "Permissions reduced manually.",
         "no_key": "No Gemini key. Set GEMINI_API_KEY or run: nitaq agent --set-key",
         "err": "error", "bye": "Bye.", "cleared": "Conversation cleared.",
+        "no_cert": "This computer cannot verify Gemini's HTTPS certificate. Run nitaq doctor --net to see why.",
         "no_net": "No internet right now: this computer cannot reach Gemini. Check the Wi-Fi and send the request again. (/scan and /skills work offline)",
         "help": ("Commands:\n"
                  "  /demo 1      demo 1: article with skill1 (hidden text is caught)\n"

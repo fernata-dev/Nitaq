@@ -559,7 +559,9 @@ def run_turn(agent: Agent, text: str) -> None:
     except GeminiError as e:
         if agent.history and agent.history[-1].get("role") == "user":
             agent.history.pop()                     # the request did not reach the model: send it again later
-        if any(k in str(e) for k in NO_NET):
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            ui.say(c("  " + ui.t["no_cert"], "byellow"))
+        elif any(k in str(e) for k in NO_NET):
             ui.say(c("  " + ui.t["no_net"], "byellow"))
         else:
             ui.say(c(f"  {ui.t['err']}: {e}", "bred"))
