@@ -229,3 +229,17 @@ details.cli summary{cursor:pointer;font:700 1rem var(--f-disp);padding:.5rem 0}
   .pcard .stamp{position:static;margin:.6rem 0 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* update bar + computer check */
+.upbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1.4rem;padding:.75rem 1rem;border:2px solid var(--ink);background:var(--sheet);box-shadow:4px 4px 0 var(--ink)}
+.upbar[hidden]{display:none}
+.upbar b{font-family:var(--f-disp)}
+.upbar bdi{font-family:var(--f-mono)}
+.upcmd{display:flex;flex-direction:column;min-width:min(100%,24rem)}
+.upcmd .urlbox{margin:.2rem 0 0}
+.checks{list-style:none;margin:.6rem 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.checks li{display:grid;grid-template-columns:1.4rem minmax(9rem,auto) 1fr;gap:.6rem;align-items:baseline;padding:.4rem 0;border-bottom:1px dashed var(--tan-d)}
+.checks .ck{font-weight:900;text-align:center}
+.checks .ok .ck{color:var(--ink)}
+.checks .bad{color:var(--red-d)}
+.checks .warn .ck{color:var(--ink-3)}

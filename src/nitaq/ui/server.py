@@ -84,6 +84,8 @@ class App:
         self._agent = None
         self._llm = None                  # tests put a scripted model here
         self.last_ping = 0.0
+        self._update = None               # result of the background update check
+        self._update_fetch = None         # tests put a fake GitHub answer here
 
     # -- helpers ----------------------------------------------------------
     def _plan(self, body: dict):
@@ -290,6 +292,7 @@ class App:
     def prefetch(self) -> None:
         """Scan the computer in the background as soon as the app starts (the first scan takes a while)."""
         threading.Thread(target=self.console, daemon=True).start()
+        self.update_check_bg()
 
     def console_refresh(self, body: dict) -> dict:
         with self._lock:
@@ -337,11 +340,38 @@ class App:
                 "not_supported": [n["id"] for n in res.get("not_supported", [])], "skills": self._skills(res),
                 "scanned_at": time.strftime("%H:%M:%S")}
 
+    def _gw_child(self):
+        """PID of a Gateway this app started that is still alive, else None."""
+        try:
+            pid = int((self._gw_dir() / "console.pid").read_text(encoding="utf-8").strip())
+        except (OSError, ValueError):
+            return None
+        proc = getattr(self, "_gw_proc", None)
+        if proc is not None and proc.pid == pid:
+            return pid if proc.poll() is None else None
+        if os.name == "nt":                        # os.kill(pid, 0) would terminate the process on Windows
+            return None
+        try:
+            os.kill(pid, 0)
+        except (OSError, SystemError):
+            return None
+        return pid
+
+    def _gw_log_tail(self) -> str:
+        try:
+            lines = (self._gw_dir() / "console-gateway.log").read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            return ""
+        return " | ".join(x.strip() for x in lines[-4:] if x.strip())[-400:]
+
     def gateway_start(self, body: dict) -> dict:
         import subprocess
         import sys
         if self._gw_call("state") is not None:
             return {"running": True, "already": True}
+        alive = self._gw_child()
+        if alive:                                  # started a moment ago and still getting ready: do not start a second one
+            return {"running": False, "starting": True, "pid": alive}
         d = self._gw_dir()
         d.mkdir(parents=True, exist_ok=True)
         port = int(body.get("port") or 8787)
@@ -353,12 +383,17 @@ class App:
         log = open(d / "console-gateway.log", "ab")
         kw = {"creationflags": 0x00000200 | 0x00000008} if os.name == "nt" else {"start_new_session": True}
         proc = subprocess.Popen(cmd, stdout=log, stderr=log, stdin=subprocess.DEVNULL, **kw)
+        self._gw_proc = proc
         (d / "console.pid").write_text(str(proc.pid), encoding="utf-8")
-        for _ in range(40):
-            time.sleep(0.15)
+        deadline = time.time() + float(body.get("wait") or 25)   # a packaged app unpacks itself first (slow on some PCs)
+        while time.time() < deadline:
+            time.sleep(0.2)
             if self._gw_call("state") is not None:
                 return {"running": True, "pid": proc.pid}
-        return {"running": False, "pid": proc.pid, "note": "started; not answering yet"}
+            if proc.poll() is not None:            # it exited: say why instead of looking "stopped"
+                (d / "console.pid").unlink(missing_ok=True)
+                raise Refused(500, "the gateway stopped right away: " + (self._gw_log_tail() or f"exit code {proc.returncode}"))
+        return {"running": False, "starting": True, "pid": proc.pid}
 
     def gateway_stop(self, body: dict) -> dict:
         import signal
@@ -451,6 +486,60 @@ class App:
         self.last_ping = time.time()
         return {"ok": True}
 
+    # -- updates and the computer check -------------------------------------------------------------
+    def update_check_bg(self) -> None:
+        """Check GitHub for a newer release in the background (once per launch; off with NITAQ_NO_UPDATE_CHECK=1)."""
+        if os.environ.get("NITAQ_NO_UPDATE_CHECK"):
+            return
+        threading.Thread(target=self.update, kwargs={"force": True}, daemon=True).start()
+
+    def update(self, force: bool = False) -> dict:
+        from nitaq import update as U
+        if self._update is not None and not force:
+            return self._update
+        if os.environ.get("NITAQ_NO_UPDATE_CHECK") and not force:
+            return {"checked": False, "current": __version__}
+        try:
+            r = U.check(fetch=self._update_fetch)
+            r["checked"] = True
+        except (OSError, ValueError) as e:
+            r = {"checked": False, "current": __version__, "error": str(e)[:160], "page": U.PAGE}
+        self._update = r
+        return r
+
+    def update_get(self) -> dict:
+        """The background check's answer; never waits for the network (the page asks again later)."""
+        return self._update or {"checked": False, "pending": True, "current": __version__}
+
+    def update_check(self, body: dict) -> dict:
+        return self.update(force=True)
+
+    def update_apply(self, body: dict) -> dict:
+        from nitaq import update as U
+        info = self._update if self._update and self._update.get("checked") else self.update(force=True)
+        if not info.get("can_self_update"):
+            raise Refused(409, "this copy cannot update itself; use the download link")
+        try:
+            r = U.self_update(info)
+        except (OSError, ValueError, KeyError) as e:
+            raise Refused(500, f"update failed, nothing was changed: {e}") from e
+        self._update = dict(info, newer=False, installed=r["updated"])
+        return r
+
+    def report(self, body: dict) -> dict:
+        """Save the computer report (one HTML file in the home folder) and open it in the default browser."""
+        from nitaq import report as R
+        path = R.write(self.home, self.console(), self.activity()["rows"], "en" if body.get("lang") == "en" else "ar")
+        if body.get("open", True):
+            threading.Thread(target=webbrowser.open, args=(path.resolve().as_uri(),), daemon=True).start()
+        return {"path": _short(path, self.home)}
+
+    def doctor(self, body: dict) -> dict:
+        from nitaq.doctor import checks
+        rows = checks(self.home, net=bool(body.get("net", True)))
+        return {"checks": [{"name": n, "ok": ok, "detail": d, "essential": e} for n, ok, d, e in rows],
+                "ok": all(ok for _, ok, _, e in rows if e)}
+
     def demo_init(self, body: dict) -> dict:
         from nitaq.agent.app import init_demo
         init_demo(self.home / "nitaq-demo")
@@ -458,14 +547,16 @@ class App:
 
 
 ROUTES_GET = {"/api/status": "status", "/api/activity": "activity", "/api/console": "console", "/api/gateway": "gateway",
-              "/api/ping": "ping", "/api/settings": "settings"}
+              "/api/ping": "ping", "/api/settings": "settings", "/api/update": "update_get"}
 ROUTES_POST = {"/api/scan": "scan", "/api/protect/plan": "plan", "/api/protect/apply": "apply",
                "/api/restore/plan": "restore_plan", "/api/restore/apply": "restore", "/api/policy": "save_policy",
                "/api/policy/check": "check", "/api/gateway/start": "gateway_start", "/api/gateway/stop": "gateway_stop",
                "/api/gateway/act": "gateway_act", "/api/demo/init": "demo_init",
                "/api/console/refresh": "console_refresh", "/api/agent/start": "agent_start", "/api/agent/send": "agent_send",
                "/api/agent/events": "agent_events", "/api/agent/answer": "agent_answer",
-               "/api/agent/key": "agent_key", "/api/agent/key/remove": "agent_key_remove"}
+               "/api/agent/key": "agent_key", "/api/agent/key/remove": "agent_key_remove",
+               "/api/update/check": "update_check", "/api/update/apply": "update_apply", "/api/doctor": "doctor",
+               "/api/report": "report"}
 
 
 def make_handler(app: App, port_ref: dict):

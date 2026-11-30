@@ -8,7 +8,7 @@ from pathlib import Path
 
 from nitaq import __version__
 
-COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "agent", "gateway", "doctor")
+COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "agent", "gateway", "doctor", "update", "report")
 
 
 def _home(a) -> Path:
@@ -162,6 +162,16 @@ def cmd_doctor(a) -> int:
     return main(_home(a), a.net)
 
 
+def cmd_update(a) -> int:
+    from nitaq.update import main
+    return main(yes=a.yes)
+
+
+def cmd_report(a) -> int:
+    from nitaq.report import main
+    return main(_home(a), a.lang, a.out, not a.no_open)
+
+
 def cmd_app(a) -> int:
     from nitaq.desktop import run
     return run(_home(a), native=not a.browser)
@@ -258,6 +268,17 @@ def build_parser() -> argparse.ArgumentParser:
     common(s)
     s.add_argument("--net", action="store_true", help="also check HTTPS to Gemini (certificates, proxy, internet)")
     s.set_defaults(fn=cmd_doctor)
+
+    s = sub.add_parser("update", help="is there a newer Nitaq? (the Linux portable app can update itself with --yes)")
+    s.add_argument("--yes", action="store_true", help="Linux portable app: download, verify (sha256) and replace the app")
+    s.set_defaults(fn=cmd_update)
+
+    s = sub.add_parser("report", help="save one HTML page about this computer's AI agents (to read, print or share)")
+    s.add_argument("--home", help=argparse.SUPPRESS)
+    s.add_argument("--lang", choices=("ar", "en"), default="ar")
+    s.add_argument("--out", help="file to write (default: ~/Nitaq-report-<date>.html)")
+    s.add_argument("--no-open", action="store_true", help="do not open it in the browser")
+    s.set_defaults(fn=cmd_report)
 
     s = sub.add_parser("app", help="the Nitaq desktop app: the control center in its own window (no terminal needed)")
     common(s)

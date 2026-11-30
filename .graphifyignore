@@ -1,0 +1,22 @@
+# graphify: what not to put in the knowledge graph
+# images and media (screenshots, icons, the film, narration audio): no knowledge for the graph
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.webp
+*.ico
+*.icns
+*.mp4
+*.mp3
+*.wav
+# generated copies (built from site/template.html and tools/site/content.py)
+site/index.html
+site/en/index.html
+site/assets/skills/
+site/assets/demo-data.js
+# third-party font licenses
+OFL.txt
+# recordings and design-tool state
+docs/media/nitaq-session.cast.json
+.impeccable/

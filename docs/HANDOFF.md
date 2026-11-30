@@ -16,7 +16,7 @@ _Updated at every milestone. Read this first if you are continuing the work (per
 - Sources: OWASP LLM01 and Simon Willison's "lethal trifecta" were found by web search; the primary
   pages were not reachable from the build session (network policy). Re-check the wording on them.
 - Not done: deployment (run the `pages` workflow after enabling Pages), a real-device check.
-  `site/assets/og.png` (social preview) is a screenshot of the English hero; regenerate it after big hero changes.
+  `site/assets/og-ar.png` and `og-en.png` (social previews, 1200×630) are screenshots of each hero; regenerate them after big hero changes.
 
 ### m18 summary (read this first)
 - **Product shape:** web app (PWA, `src/nitaq/web/`, static files, runs on phones, offline) — the same

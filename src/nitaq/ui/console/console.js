@@ -15,13 +15,19 @@ const L = {
     se_key_on: "محفوظ", se_key_off: "مش محفوظ", se_key_change: "غيّر المفتاح", se_key_remove: "امسح المفتاح",
     se_version: "الإصدار", se_update: "شوف آخر إصدار", se_data: "بيانات نِطاق على جهازك", se_links: "لينكات",
     se_site: "الموقع", se_repo: "الكود على GitHub", se_demo: "اعمل مجلد التجربة من جديد", se_saved: "اتحفظ", se_removed: "اتمسح",
+    up_new: "فيه نسخة جديدة من نِطاق:", up_have: "عندك", up_now: "حدّث دلوقتي", up_dl: "نزّل النسخة الجديدة", up_cmd: "حدّثه بالأمر ده:",
+    up_done: "اتحدّث نِطاق. اقفله وافتحه تاني عشان تشتغل النسخة الجديدة.", up_latest: "دي آخر نسخة", up_fail: "مقدرناش نشوف التحديثات دلوقتي (النت؟)",
+    up_check: "دوّر على تحديث", up_checking: "بيدوّر…",
+    dr_h: "فحص الجهاز", dr_p: "بيتأكد إن كل حاجة نِطاق محتاجها شغالة: الشهادات، الاتصال بـ Gemini، المفتاح، مجلد التجربة، الـ Gateway.",
+    dr_run: "افحص الجهاز", dr_ok: "كل حاجة أساسية شغالة.", dr_bad: "فيه حاجة أساسية مش شغالة: شوف السطر الأحمر.",
+    gw_starting: "الـ Gateway بيبدأ… ثواني.", gw_slow: "الـ Gateway لسه مبدأش. جرّب «فحص الجهاز» في الإعدادات.",
     ov_safe1: "الجهاز ده", ov_safe2: "تحت نِطاق.", ov_open1: "الجهاز ده", ov_open2: "مكشوف.",
     ov_lead_safe: "فيه حماية متركّبة على مساعد واحد على الأقل. أي فعل برّه النطاق هيترفض، وهتلاقي القرار في السجل.",
     ov_lead_open: "لقينا مساعدات وأدوات على جهازك، بس مفيش حماية متركّبة لسه. اختار مساعد من «المساعدات» وعاين الحماية قبل ما تطبّقها.",
     st_safe: "محمي", st_open: "مكشوف", st_sub: "حالة الجهاز",
     l_agents: "مساعدات لقيناها", l_skills: "مهارات اتفحصت", l_bad: "فيها خطر", l_mcp: "سيرفرات MCP", l_mcp_prot: "محمية",
     l_gw: "الـ Gateway", l_on: "شغال", l_off: "واقف", l_pending: "طلبات مستنية", l_policy: "السياسة", l_backups: "نسخ احتياطية",
-    go: "افتح ←", q_scan: "افحص المهارات تاني", q_gw: "شغّل الـ Gateway", q_demo: "اعمل مجلد التجربة", q_site: "افتح موقع نِطاق",
+    go: "افتح ←", q_scan: "افحص المهارات تاني", q_gw: "شغّل الـ Gateway", q_demo: "اعمل مجلد التجربة", q_site: "افتح موقع نِطاق", q_report: "اعمل تقرير الجهاز", q_report_done: "التقرير اتحفظ واتفتح:",
     ag_h: "المساعدات على الجهاز", ag_p: "نِطاق بيدعم Claude Code وGemini CLI. المعاينة بتوريك كل سطر هيتغير قبل ما يتغير، والتطبيق محتاج تكتب APPLY وبياخد نسخة احتياطية الأول.",
     ag_cfg: "ملفات الإعدادات", ag_hook: "رقيب الأدوات (hook)", ag_mcp: "سيرفرات MCP", ag_skills: "مهارات",
     yes: "متركّب", no: "مش متركّب", found: "موجود", missing: "مش موجود",
@@ -67,13 +73,19 @@ const L = {
     se_key_on: "saved", se_key_off: "not saved", se_key_change: "Change the key", se_key_remove: "Remove the key",
     se_version: "Version", se_update: "See the latest release", se_data: "Nitaq's data on this computer", se_links: "Links",
     se_site: "Website", se_repo: "Code on GitHub", se_demo: "Recreate the demo folder", se_saved: "Saved", se_removed: "Removed",
+    up_new: "A new Nitaq is available:", up_have: "you have", up_now: "Update now", up_dl: "Download the new version", up_cmd: "Update with:",
+    up_done: "Nitaq was updated. Close it and open it again to run the new version.", up_latest: "This is the latest version", up_fail: "Could not check for updates right now (network?)",
+    up_check: "Check for updates", up_checking: "Checking…",
+    dr_h: "Computer check", dr_p: "Makes sure everything Nitaq needs works: certificates, the connection to Gemini, the key, the demo folder, the Gateway.",
+    dr_run: "Check this computer", dr_ok: "Everything essential works.", dr_bad: "Something essential is not working: see the red line.",
+    gw_starting: "The Gateway is starting… a few seconds.", gw_slow: "The Gateway has not started yet. Try “Computer check” in Settings.",
     ov_safe1: "This computer is", ov_safe2: "inside the scope.", ov_open1: "This computer is", ov_open2: "exposed.",
     ov_lead_safe: "At least one agent is protected. Any action outside the scope is refused, and the decision is in the log.",
     ov_lead_open: "We found agents and tools on this computer, but no protection is installed yet. Pick an agent under Agents and preview the protection before applying it.",
     st_safe: "Protected", st_open: "Exposed", st_sub: "computer status",
     l_agents: "agents found", l_skills: "skills scanned", l_bad: "risky", l_mcp: "MCP servers", l_mcp_prot: "protected",
     l_gw: "Gateway", l_on: "running", l_off: "stopped", l_pending: "waiting", l_policy: "policy", l_backups: "backups",
-    go: "Open →", q_scan: "Rescan skills", q_gw: "Start the Gateway", q_demo: "Make the demo folder", q_site: "Open the Nitaq site",
+    go: "Open →", q_scan: "Rescan skills", q_gw: "Start the Gateway", q_demo: "Make the demo folder", q_site: "Open the Nitaq site", q_report: "Make a computer report", q_report_done: "Report saved and opened:",
     ag_h: "Agents on this computer", ag_p: "Nitaq supports Claude Code and Gemini CLI. Preview shows every line before it changes; applying needs you to type APPLY and takes a backup first.",
     ag_cfg: "config files", ag_hook: "tool guard (hook)", ag_mcp: "MCP servers", ag_skills: "skills",
     yes: "installed", no: "not installed", found: "found", missing: "missing",
@@ -216,6 +228,35 @@ async function load(again) {
   }
 }
 
+// ------------------------------------------------------------ updates
+let upd = null;
+async function checkUpdate(n) {
+  try { upd = await api("/api/update"); } catch (e) { return; }
+  if (upd.pending && (n || 0) < 8) { setTimeout(() => checkUpdate((n || 0) + 1), 3000); return; }
+  updateBar();
+  if (view === "settings") render();
+}
+function updateAction() {
+  if (upd.can_self_update) return h("button", {class: "btn ink sm", type: "button", text: T.up_now, onclick: (e) => busy(e.currentTarget, applyUpdate)});
+  if (upd.how) return h("span", {class: "upcmd"}, h("span", {class: "small", text: T.up_cmd}), copyBox(upd.how));
+  return h("a", {class: "btn ink sm", href: upd.download || upd.page, target: "_blank", rel: "noopener noreferrer", text: T.up_dl});
+}
+function updateBar() {
+  const bar = $("upbar");
+  bar.textContent = "";
+  if (upd && upd.done) { bar.hidden = false; bar.append(h("b", {text: T.up_done})); return; }
+  if (!upd || !upd.newer) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.append(h("b", {}, `${T.up_new} `, h("bdi", {class: "ltr", text: upd.latest})),
+    h("span", {class: "small"}, `(${T.up_have} `, h("bdi", {class: "ltr", text: upd.current}), ")"), updateAction());
+}
+async function applyUpdate() {
+  await api("/api/update/apply", {});
+  upd = Object.assign({}, upd, {newer: false, done: true});
+  updateBar(); toast(T.up_done);
+  if (view === "settings") render();
+}
+
 // ------------------------------------------------------------ views
 function render() {
   if (!data) return;
@@ -247,6 +288,8 @@ function ov(root) {
       row(T.l_backups, String(data.backups.length), false, "agents")),
     h("div", {class: "acts quick"},
       h("button", {class: "btn ink", type: "button", text: T.q_scan, onclick: (e) => busy(e.currentTarget, () => load(true))}),
+      h("button", {class: "btn", type: "button", text: T.q_report, onclick: (e) => busy(e.currentTarget, async () => {
+        const r = await api("/api/report", {lang}); toast(`${T.q_report_done} ${r.path}`); })}),
       g.running ? null : h("button", {class: "btn", type: "button", text: T.q_gw, onclick: (e) => busy(e.currentTarget, startGateway)}),
       data.demo.exists ? null : h("button", {class: "btn", type: "button", text: T.q_demo, onclick: (e) => busy(e.currentTarget, makeDemo)}),
       h("a", {class: "btn", href: "https://byhamo.bond/", target: "_blank", rel: "noopener noreferrer", text: T.q_site}))));
@@ -353,7 +396,16 @@ function mcp(root) {
 
 async function startGateway() {
   const site = document.getElementById("gw-site");
-  await api("/api/gateway/start", {allow_origin: !site || site.checked ? "https://byhamo.bond" : ""});
+  const r = await api("/api/gateway/start", {allow_origin: !site || site.checked ? "https://byhamo.bond" : ""});
+  if (!r.running && r.starting) {            // a packaged app can take a while to start the first time
+    toast(T.gw_starting);
+    let up = false;
+    for (let i = 0; i < 40 && !up; i++) {
+      await new Promise((ok) => setTimeout(ok, 1000));
+      up = !!(await api("/api/gateway").catch(() => ({}))).running;
+    }
+    if (!up) toast(T.gw_slow, true);
+  }
   await load();
 }
 async function makeDemo() { await api("/api/demo/init", {}); toast(T.a_made); await load(); }
@@ -611,7 +663,12 @@ async function settings(root) {
         h("p", {}, h("a", {class: "btn sm", href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener noreferrer", text: T.key_get})))),
     h("article", {class: "rec"}, h("header", {}, h("h3", {text: T.se_version}), h("span", {class: "tag", text: "v" + st.version})),
       h("div", {class: "body"},
-        h("div", {class: "acts"}, link(st.releases, T.se_update)),
+        h("p", {class: "small", text: !upd || upd.pending ? T.up_checking : upd.done ? T.up_done : upd.newer ? `${T.up_new} ${upd.latest}`
+          : upd.checked ? `${T.up_latest} ✓` : T.up_fail}),
+        h("div", {class: "acts"}, upd && upd.newer ? updateAction() : null,
+          h("button", {class: "btn sm", type: "button", text: T.up_check, onclick: (e) => busy(e.currentTarget, async () => {
+            upd = await api("/api/update/check", {}); updateBar(); render(); })}),
+          link(st.releases, T.se_update)),
         h("ul", {class: "rows"},
           h("li", {}, h("b", {text: T.se_lang + ":"}), h("button", {class: "btn sm", type: "button", text: lang === "ar" ? "English" : "العربية",
             onclick: () => $("lang").click()})),
@@ -619,11 +676,27 @@ async function settings(root) {
         h("div", {class: "acts"},
           h("button", {class: "btn sm", type: "button", text: T.se_demo, onclick: (e) => busy(e.currentTarget, async () => { await api("/api/demo/init", {}); toast(T.a_made); })})),
         h("p", {class: "cfg-k", text: T.se_links}),
-        h("div", {class: "acts"}, link(st.site, T.se_site), link(st.repo, T.se_repo))))));
+        h("div", {class: "acts"}, link(st.site, T.se_site), link(st.repo, T.se_repo)))),
+    doctorCard()));
+}
+function doctorCard() {
+  const out = h("div", {});
+  return h("article", {class: "rec"}, h("header", {}, h("h3", {text: T.dr_h})),
+    h("div", {class: "body"}, h("p", {class: "small", text: T.dr_p}),
+      h("div", {class: "acts"}, h("button", {class: "btn ink sm", type: "button", text: T.dr_run, onclick: (e) => busy(e.currentTarget, async () => {
+        out.textContent = T.up_checking;
+        const r = await api("/api/doctor", {net: true});
+        out.textContent = "";
+        out.append(h("p", {class: r.ok ? "small" : "small err", text: r.ok ? T.dr_ok : T.dr_bad}),
+          h("ul", {class: "checks"}, r.checks.map((c) => h("li", {class: c.ok ? "ok" : c.essential ? "bad" : "warn"},
+            h("span", {class: "ck", text: c.ok ? "✓" : c.essential ? "✗" : "–"}), h("b", {class: "ltr", text: c.name}),
+            h("span", {class: "ltr small", text: c.detail})))));
+      })})), out));
 }
 
 applyLang();
 load();
+checkUpdate(0);
 setInterval(() => { api("/api/ping").catch(() => {}); }, 5000);
 api("/api/ping").catch(() => {});
 })();

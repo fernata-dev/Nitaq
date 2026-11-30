@@ -12,5 +12,9 @@ What is inside: your AI agents (Claude Code, Gemini CLI) and their protection, e
 verdict, MCP servers, the Nitaq Gateway with approve/deny buttons, the Nitaq agent (Gemini) with the two demo
 skills, the policy with a live "try a decision", and the activity log. Arabic and English.
 
+New in 1.2.0: the app tells you when a newer version exists (the Linux portable app updates itself in one
+click, checked against GitHub's sha256), a "Computer check" in Settings, and "Make a computer report" (one
+offline HTML page about your agents, skills, tools and what to do next). Also `nitaq update` and `nitaq report`.
+
 Everything runs on your computer (127.0.0.1 only). The agent needs a free Gemini API key, which you paste in
 the app once; it is stored on your computer only.

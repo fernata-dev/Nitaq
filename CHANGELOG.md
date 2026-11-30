@@ -36,6 +36,19 @@ ONLY if its exact sha256 is recorded there, and every results file and the repor
 
 ## History
 
+- **1.2.0 — updates inside the app, computer check, computer report, a sturdier Gateway start.**
+  The app checks GitHub's latest release in the background (one HTTPS GET; off with `NITAQ_NO_UPDATE_CHECK=1`)
+  and shows a bar when a newer version exists, with the right file for this computer (Windows installer, macOS
+  DMG, Linux .deb, or the pipx command). The Linux portable app updates itself with one click (or
+  `nitaq update --yes`): the archive must match the sha256 digest GitHub publishes for it, or nothing changes.
+  Settings has "Computer check" (`nitaq doctor --net` in the window: certificates, HTTPS to Gemini, key, demo
+  folder, Gateway). `nitaq report` / "Make a computer report" saves one offline HTML page (no JavaScript, no key,
+  no file contents): agents and their protection, skills that need attention and why, MCP servers, policy,
+  Gateway, latest blocked actions, and what to do next. Starting the Gateway from the app now waits up to 25 s
+  (a packaged app unpacks itself first), says "starting" instead of "stopped", never starts a second copy, and
+  shows the Gateway's own error if it exits at once. Found by testing: the 1.1.0 app could not reach Gemini
+  (fixed in 1.1.1) and had no way to tell its user that a fix existed.
+
 - **m23 — agent demo tools, website redesign ("case file"), MCP connect panel, Cloudflare Pages deploy.**
   `nitaq agent`: `/demo 1|2|3` and `--demo N` send the prepared demo requests; `/scan FILE` shows Nitaq's
   verdict and the exact hidden text with its line (no model); `/skills`, `/stats` and an exit summary;

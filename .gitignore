@@ -15,3 +15,11 @@ results/scratch/
 demo/build/
 demo/motion/broll/
 demo/voiceover/audio/piper/
+
+# graphify knowledge graph (local)
+graphify-out/
+
+# files from unpacking Nitaq-Linux-x64.tar.gz in ~ (its folder is also named Nitaq): never part of the repo
+/nitaq-app
+/install.sh
+/nitaq.png

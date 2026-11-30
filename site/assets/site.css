@@ -91,7 +91,7 @@ a.more[download]::after{transform:rotate(135deg)}
 .tabs a[aria-current]{background:var(--ink);color:var(--manila)}
 .tabs a[aria-current]::before{background:var(--red);border-color:var(--red)}
 .rail-data{margin:0;font:400 .78rem/1.5 var(--f-mono);border-top:2px solid var(--ink);padding-top:.9rem;display:grid;gap:.15rem}
-.rail-data dt{color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-size:.68rem}
+.rail-data dt{color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
 :lang(ar) .rail-data dt{font-family:var(--f-disp);letter-spacing:0;font-size:.78rem}
 .rail-data dd{margin:0 0 .55rem;font-weight:700}
 

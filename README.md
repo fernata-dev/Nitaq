@@ -14,6 +14,8 @@ No terminal, no Python: the Nitaq control center in its own window, with the Nit
 | [portable .exe](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Windows-x64.exe) | [.zip](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS.zip) | [.tar.gz](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-x64.tar.gz) (any distribution) |
 
 Not code-signed yet: Windows → *More info → Run anyway*; macOS → right-click → *Open* the first time.
+The app tells you when a newer version is out (the Linux portable app updates itself in one click, checked
+against GitHub's sha256). Settings → *Computer check* finds what is missing; the main page makes a *computer report*.
 Website: **https://byhamo.bond** · All releases: [releases](https://github.com/fernata-dev/Nitaq/releases).
 
 **Why "Nitaq"?** *Nitaq* (نِطاق) is Arabic for **scope**. Every task an AI agent runs gets a scope:
@@ -146,6 +148,9 @@ nitaq protect --apply     # asks you to type APPLY, writes a timestamped backup 
 nitaq unprotect           # restores that backup (asks you to type RESTORE)
 nitaq policy show         # the policy; set "destination_mode": "taint" in ~/.nitaq/policy.json
                            # to block only destinations that appeared in untrusted tool output
+nitaq doctor --net        # is everything Nitaq needs working here? (certificates, HTTPS to Gemini, key, Gateway)
+nitaq report              # one offline HTML page about this computer's agents, skills and tools, with what to do
+nitaq update              # is there a newer Nitaq? (the Linux portable app: nitaq-app update --yes)
 ```
 
 Two destination modes: **allowlist** (default; strict: only `allowed_hosts`) and **taint** (any
@@ -154,7 +159,6 @@ MCP wrapping was checked with the real Claude Code 2.1.326 and Gemini CLI 0.68.0
 ([`docs/VERIFICATION.md`](docs/VERIFICATION.md)); the hooks were not exercised by a real session.
 
 Nothing runs automatically: installing Nitaq changes nothing, and `discover` never writes.
-(The `@ccr-…` branch suffix is needed until this work is merged into the default branch.)
 Read [`docs/LIMITATIONS.md` §9](docs/LIMITATIONS.md) before `--apply`: MCP wrapping was checked with the
 real CLIs, but the hook was never exercised in a real Claude Code session and no model was run.
 
