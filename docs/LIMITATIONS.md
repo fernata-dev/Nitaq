@@ -246,3 +246,19 @@ contents), like for any website.
 - **Windows** is covered by unit tests (PowerShell patterns, paths) and the CI matrix, but the live
   demo was recorded on Linux.
 
+
+## Hosted MCP server (byhamo.bond/connect/)
+
+- **The link is the credential.** Anyone who has a connector's `/mcp/<secret>` link can use that connector. The page
+  can replace the link (the old one stops at once). Approvals need a separate admin key that stays in the person's
+  browser; the server stores only sha256 fingerprints of both.
+- **What it can guard.** The built-in mailbox and drive are fake demo data. Real tools are guarded only when the person
+  puts another *remote* MCP server (https, no sign-in, or a secret in its URL) behind Nitaq. Nitaq cannot see tools the
+  assistant reaches without going through it (other connectors, the assistant's own browsing or code tools).
+- **Size limits.** Live scans cover the first 12,000 characters of a text or reduced web page (the rest is withheld from
+  the model and the model is told so); pages are read up to 1 MB, GET only, no private-network addresses.
+- **Assistants.** Claude custom connectors (free plan: one), ChatGPT developer mode and Gemini custom apps depend on the
+  person's plan, country and language, as documented by each vendor. The live check was done with Claude Code and
+  `nitaq agent` as MCP clients, not with the claude.ai / ChatGPT / Gemini web apps.
+- **Hosting.** Cloudflare's free plan: per-request CPU limits and daily request quotas apply; heavy use needs the paid
+  plan. Logs are kept per connector (last ~300 events); connectors unused for 60 days are deleted.

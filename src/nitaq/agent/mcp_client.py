@@ -42,8 +42,10 @@ class McpClient:
         self.tools = self.request("tools/list", {}).get("tools", [])
 
     def _post(self, msg: dict):
+        from nitaq import __version__
         headers = {"content-type": "application/json", "accept": "application/json, text/event-stream",
-                   "mcp-protocol-version": "2025-06-18"}
+                   "mcp-protocol-version": "2025-06-18",
+                   "user-agent": f"nitaq-agent/{__version__}"}     # some hosts refuse Python's default user agent
         if self.session:
             headers["mcp-session-id"] = self.session
         req = urllib.request.Request(self.url, data=json.dumps(msg).encode("utf-8"), method="POST", headers=headers)

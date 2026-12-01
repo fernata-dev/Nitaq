@@ -154,7 +154,7 @@ def render(lang: str, data: dict) -> str:
         **{k: html.escape(v) for k, v in t.items()},
         "lang": lang, "dir": "rtl" if lang == "ar" else "ltr", "alt_lang": "en" if lang == "ar" else "ar",
         "root": "" if lang == "ar" else "../", "brand": "نِطاق" if lang == "ar" else "Nitaq",
-        "og_path": "" if lang == "ar" else "en/",
+        "og_path": "" if lang == "ar" else "en/", "connect_q": "" if lang == "ar" else "?lang=en",
         "pipx": html.escape(C.PIPX), "pipx_short": html.escape(C.PIPX), "repo": C.REPO,
         "src_owasp": C.SOURCES["owasp"], "src_willison": C.SOURCES["willison"],
         "doc_limits": f"{C.DOC}/docs/LIMITATIONS.md", "doc_install": f"{C.DOC}/docs/INSTALL.md",

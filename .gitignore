@@ -23,3 +23,6 @@ graphify-out/
 /nitaq-app
 /install.sh
 /nitaq.png
+
+# wrangler local state (local D1 database, caches)
+.wrangler/

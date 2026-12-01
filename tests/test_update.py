@@ -1,6 +1,7 @@
 """`nitaq update` and the app's update check: version compare, the right file per install, verified in-place update."""
 import hashlib
 import io
+import os
 import tarfile
 
 import pytest
@@ -67,7 +68,8 @@ def test_self_update_replaces_the_app_only_when_the_sha256_matches(tmp_path):
     info = U.check(current="1.0.0", kind="linux-portable", fetch=lambda: release(digest=good))
     r = U.self_update(info, exe=exe, opener=opener)
     assert r["updated"] == "9.0.0" and exe.read_bytes() == b"new app"
-    assert exe.stat().st_mode & 0o111
+    if os.name != "nt":                                   # Windows has no execute bit (and never self-updates)
+        assert exe.stat().st_mode & 0o111
 
 
 def test_self_update_refuses_other_installs(tmp_path):

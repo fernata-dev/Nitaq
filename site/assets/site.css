@@ -459,3 +459,11 @@ a.frame span::after{content:"";display:inline-block;width:.6em;height:.6em;margi
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @media print{.top,.rail,.toast,.film{display:none}.file{display:block}}
+/* connect: the hosted Nitaq link first, the local Gateway folded under "advanced" */
+.cx-cloud{margin:1.8rem 0 1rem;padding:1.4rem 1.6rem;border:2px solid var(--ink);background:var(--sheet,#f0e8cc);box-shadow:6px 6px 0 var(--ink)}
+.cx-cloud-steps{list-style:none;counter-reset:c;margin:0 0 1.1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.cx-cloud-steps li{counter-increment:c;display:flex;gap:.6rem;align-items:baseline;font-weight:700}
+.cx-cloud-steps li::before{content:counter(c);flex:none;width:1.8rem;height:1.8rem;display:inline-grid;place-items:center;background:var(--ink);color:var(--manila);font:900 .95rem var(--f-mono)}
+.cx-cloud .btn.big{font-size:1.15rem;padding:.8rem 1.8rem}
+.cx-local{margin:1.4rem 0 0;border-top:2px solid var(--ink);padding-top:.9rem}
+.cx-local>summary{cursor:pointer;font:700 1.05rem var(--f-disp)}

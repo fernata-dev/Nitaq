@@ -6,6 +6,11 @@
 
 Needs Node.js (for `npx wrangler`) and a Cloudflare login (`npx wrangler login`, once). Works on Linux, macOS
 and Windows. The custom domain is added once in the Cloudflare dashboard (see docs/DEPLOY.md).
+
+The deploy runs from cloud/, so the hosted Nitaq MCP server (cloud/functions: /mcp/<secret> and /api/cloud/*)
+and its D1 database binding (cloud/wrangler.toml) go up with the site. First time on a new account:
+  npx wrangler d1 create nitaq-cloud            (put the id in cloud/wrangler.toml)
+  npx wrangler d1 execute nitaq-cloud --remote --file cloud/schema.sql
 """
 from __future__ import annotations
 
@@ -26,9 +31,9 @@ def npx() -> str:
     return exe
 
 
-def run(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
+def run(args: list[str], check: bool = True, cwd: Path = ROOT) -> subprocess.CompletedProcess:
     print("$ " + " ".join(Path(args[0]).name if i == 0 else a for i, a in enumerate(args)))
-    return subprocess.run(args, cwd=ROOT, check=check, text=True)
+    return subprocess.run(args, cwd=cwd, check=check, text=True)
 
 
 def main(argv: list[str]) -> int:
@@ -48,8 +53,11 @@ def main(argv: list[str]) -> int:
     if f" {project} " not in listed.stdout:
         # --force keeps it a classic Pages project (newer wrangler otherwise tries to turn it into a Worker)
         run([x, "--yes", WRANGLER, "pages", "project", "create", project, "--production-branch", "main", "--force"])
+    node = shutil.which("node")
+    if node:                                       # the demo scans the hosted server ships must be current
+        run([node, str(ROOT / "cloud" / "build.mjs"), "--check"])
     run([x, "--yes", WRANGLER, "pages", "deploy", str(OUT), "--project-name", project, "--branch", "main",
-         "--commit-dirty=true"])
+         "--commit-dirty=true"], cwd=ROOT / "cloud")
     print(f"\nDone. The production address is printed by `npx {WRANGLER} pages project list` "
           "(for this repo: https://nitaq-f0z.pages.dev); custom domain: docs/DEPLOY.md, step 4.")
     return 0

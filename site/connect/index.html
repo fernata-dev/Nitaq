@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0f0f">
+<title>نِطاق · اربط الـ AI بتاعك</title>
+<meta name="description" content="اعمل رابط MCP من نِطاق وحطّه في Claude أو ChatGPT أو Gemini: أي أداة بيستعملها المساعد تعدّي من نِطاق، من غير ما تثبّت حاجة.">
+<meta property="og:title" content="نِطاق · اربط الـ AI بتاعك">
+<meta property="og:image" content="https://byhamo.bond/assets/og-ar.png">
+<link rel="icon" href="../app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/cloud.css">
+<script src="../assets/cloud.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../app/icon.svg" alt="" width="28" height="28"><span data-t="brand">نِطاق</span></a>
+  <span class="grow"></span>
+  <a class="lnk" href="../" data-t="back" id="back">الموقع</a>
+  <button type="button" id="lang">English</button>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1 data-t="h1">اربط الـ AI بتاعك بنِطاق — من هنا بس.</h1>
+    <p data-t="lead">نِطاق شغال على الموقع ده كـ <b>سيرفر MCP</b>. اعمل رابط، وحطّه في Claude أو ChatGPT أو Gemini كـ «Connector». من اللحظة دي أي حاجة المساعد بيقراها (إيميل، صفحة، ملف) بتتفحص، والتعليمات المستخبية بتتشال، وأي فعل خطر بيستنى موافقتك هنا. من غير ما تثبّت أي حاجة ولا تكتب أوامر.</p>
+    <ol class="steps3">
+      <li data-t="s1">اعمل رابط نِطاق بتاعك (زرار واحد).</li>
+      <li data-t="s2">انسخه وحطّه في إعدادات الـ Connectors في الـ AI بتاعك.</li>
+      <li data-t="s3">اطلب من الـ AI يقرا إيميلاتك. الموافقات والسجل والإعدادات كلها هنا.</li>
+    </ol>
+  </section>
+  <section class="start" id="start" hidden>
+    <button class="btn ink big" type="button" id="make" data-t="make">اعمل رابط نِطاق بتاعي</button>
+    <p class="small" data-t="make_note">ببلاش، من غير حساب. السيرفر بيحفظ بصمة الرابط بس (sha256) مش الرابط نفسه، والصفحة دي بتفتكره على الجهاز ده. تقدر تمسحه في أي وقت.</p>
+  </section>
+  <div id="app"></div>
+</main>
+<footer><p data-t="foot">نِطاق مشروع مفتوح المصدر (ISEF 2026). صندوق الإيميل والدرايف في وضع التجربة وهميين: مفيش إيميل بيتبعت بجد. الكود: github.com/fernata-dev/Nitaq</p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

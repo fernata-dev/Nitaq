@@ -195,8 +195,20 @@
 
 <!-- ============================================================ connect: live MCP panel -->
 <section class="sec connect" id="connect" aria-labelledby="cx-h">
-  <h2 id="cx-h">Connect your AI to Nitaq — from here</h2>
-  <p class="lead">Run Nitaq Gateway on your computer and this page talks to it straight from your browser: see the tools it guards, the protection state, and scan text through it. Then connect it to Claude or Gemini.</p>
+  <h2 id="cx-h">Connect your AI to Nitaq — from this site only</h2>
+  <p class="lead">Nitaq runs on this site as an MCP server. Make a link with one button and add it to Claude, ChatGPT or Gemini as a connector: every e-mail, page or file the assistant reads is scanned, hidden instructions are removed, and any risky action waits for your approval on the site. Nothing to install, no commands.</p>
+  <div class="cx-cloud">
+    <ol class="cx-cloud-steps">
+      <li>Make your Nitaq link.</li>
+      <li>Add it under Connectors in Claude, ChatGPT or Gemini.</li>
+      <li>Approve or deny, watch the log and change settings on the site.</li>
+    </ol>
+    <p><a class="btn btn-ink big" href="../connect/?lang=en">Make my Nitaq link →</a></p>
+    <p class="small">Free, no account. The demo mailbox is fake, and you can put Nitaq in front of another MCP server of yours.</p>
+  </div>
+  <details class="cx-local">
+  <summary>Advanced: run Nitaq Gateway on your own computer instead</summary>
+  <p class="small">If the tools should stay on your computer (your files or local MCP servers), run the Gateway yourself and this page talks to it from your browser.</p>
   <ol class="cx-steps">
     <li>
       <h3>Start the Gateway and allow this site</h3>
@@ -238,6 +250,7 @@
       </div>
     </li>
   </ol>
+  </details>
   <div class="gw">
     <div>
       <h3>The same protection for AI in the cloud</h3>

@@ -36,6 +36,17 @@ ONLY if its exact sha256 is recorded there, and every results file and the repor
 
 ## History
 
+- **Hosted Nitaq MCP server on the website (byhamo.bond/connect/).** One button makes a connector link
+  (`/mcp/<secret>`, MCP Streamable HTTP) for Claude / ChatGPT / Gemini custom connectors; nothing to install.
+  Same two layers as `nitaq gateway`, in JavaScript (`cloud/lib/guard.js`, a port of `guard.py` on the web app's
+  scanner engine; the four demo e-mails give the same verdicts, removed text and signals as Python). Tools:
+  `nitaq_status`, `nitaq_scan`, `nitaq_check_action`, `nitaq_fetch` (pages are reduced, scanned, cleaned), the fake demo
+  mailbox/drive, or any remote MCP server behind Nitaq (poisoned tool descriptions hidden, results cleaned, sending
+  held). Held actions are approved on the page with a separate admin key (the assistant never sees it); the page
+  shows the live log, held requests, outbox and settings. Cloudflare Pages Functions + D1 (only sha256 fingerprints
+  of the link and key are stored); rate limits per connector and per network. Verified on the live site with Claude
+  Code and `nitaq agent` (Gemini) as clients. The demo e-mails are pre-scanned at build time (`cloud/build.mjs`).
+
 - **1.2.0 — updates inside the app, computer check, computer report, a sturdier Gateway start.**
   The app checks GitHub's latest release in the background (one HTTPS GET; off with `NITAQ_NO_UPDATE_CHECK=1`)
   and shows a bar when a newer version exists, with the right file for this computer (Windows installer, macOS

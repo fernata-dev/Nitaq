@@ -65,7 +65,7 @@ def test_both_languages_define_the_same_text():
     used = set(re.findall(r"\{\{(\w+)\}\}", tpl))
     computed = {"lang", "dir", "alt_lang", "root", "brand", "pipx", "pipx_short", "repo", "src_owasp", "src_willison",
                 "doc_limits", "doc_install", "doc_integrations", "doc_ai", "doc_readme", "os_tabs", "os_panels", "ledger_static",
-                "ag_t1", "ag_t2", "rel_url", "rel_page", "og_path"}
+                "ag_t1", "ag_t2", "rel_url", "rel_page", "og_path", "connect_q"}
     assert used - computed <= set(C.T["en"]), sorted(used - computed - set(C.T["en"]))
 
 
@@ -77,6 +77,10 @@ def test_site_script_has_no_html_sinks_or_other_hosts():
         if f.name == "site.js":                    # only the film, from its own <source> (same origin)
             assert re.findall(r"fetch\([^)]*\)", src) == ['fetch(src, {credentials: "same-origin"})'], f.name
             assert 'const src = video.querySelector("source").src;' in src
+        elif f.name == "cloud.js":                 # the hosted-connector page calls only this site's /api/cloud/
+            assert re.findall(r"fetch\([^,]*,", src) == ["fetch(path,"], f.name
+            assert not re.search(r"https?://[\w.-]+\.[a-z]{2,}/", src.replace("https://…/mcp", "")), f.name
+            assert all(x.startswith("/api/cloud/") for x in re.findall(r'api\(`?"?(/[^`"$?]*)', src)), f.name
         elif f.name != "connect.js":               # the connect panel calls only the MCP URL the visitor pastes
             assert not re.search(r"fetch\(", src), f.name
     cx = (SITE / "assets" / "connect.js").read_text(encoding="utf-8")

@@ -7,6 +7,8 @@
 ## ⬇️ Download the desktop app · نزّل التطبيق
 
 No terminal, no Python: the Nitaq control center in its own window, with the Nitaq agent (Gemini) inside.
+**No install at all:** make a Nitaq MCP link on **https://byhamo.bond/connect/** and add it to Claude, ChatGPT or Gemini
+as a connector ([below](#-connect-your-ai-from-the-website--no-install--اربط-الـ-ai-من-الموقع-بس)).
 
 | Windows 10 / 11 | macOS (Apple Silicon) | Linux (x64) |
 |---|---|---|
@@ -164,6 +166,26 @@ real CLIs, but the hook was never exercised in a real Claude Code session and no
 
 **Try it against a real agent and your own jailbreak:** [`docs/TRY_WITH_AN_AGENT.md`](docs/TRY_WITH_AN_AGENT.md)
 (Claude Code: supported; Google Antigravity: manual MCP wiring only, unsupported).
+
+## 🔌 Connect your AI from the website — no install · اربط الـ AI من الموقع بس
+
+**https://byhamo.bond/connect/** makes a Nitaq MCP link with one button. Add it to **Claude** (Settings → Connectors →
+Add custom connector), **ChatGPT** (developer mode → Create) or **Gemini** (Connected Apps → Custom apps) and the
+assistant's tools pass through Nitaq, which runs on the site itself (Cloudflare, `cloud/`):
+
+- what the assistant reads (e-mails, web pages through `nitaq_fetch`, results of another MCP server) is scanned and
+  hidden instructions are cut out before the model sees them; the model is told what was removed;
+- what it wants to do is checked from the arguments: a destination that came from untrusted content, private data
+  leaving, or any send after an injection is **held**; the person approves or denies it on the same page;
+- the page shows the live log, the held requests, the demo outbox, and the settings: demo mailbox, Nitaq tools only,
+  or **any other remote MCP server behind Nitaq** (its poisoned tools are hidden, its results are cleaned).
+
+The demo mailbox and drive are fake (`*.test` addresses; nothing is really sent). Only sha256 fingerprints of the
+link and of the page's admin key are stored, so the assistant (which knows the link) can never approve its own
+actions. Checked on the live site with Claude Code and with `nitaq agent` (Gemini) as MCP clients: the hidden
+Franco-Arabic command in the book-offer e-mail was removed and reported, and the reply was held until approved.
+Code: `cloud/lib/` (a JavaScript port of `guard.py` on the same scanner engine as the web app), tests: `node --test
+cloud/test/` (also run by `tests/test_cloud.py`).
 
 ## Website
 

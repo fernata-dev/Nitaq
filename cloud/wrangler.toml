@@ -1,0 +1,10 @@
+# Cloudflare Pages project "nitaq" (https://byhamo.bond): the website (built into ../dist/site by
+# tools/site/build_site.py) plus the hosted Nitaq MCP server in ./functions. Deploy with tools/site/deploy.py.
+name = "nitaq"
+pages_build_output_dir = "../dist/site"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nitaq-cloud"
+database_id = "4a24e38d-f080-46eb-8157-5b0ffc6a7ec8"
