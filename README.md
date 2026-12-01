@@ -9,6 +9,7 @@
 No terminal, no Python: the Nitaq control center in its own window, with the Nitaq agent (Gemini) inside.
 **No install at all:** make a Nitaq MCP link on **https://byhamo.bond/connect/** and add it to Claude, ChatGPT or Gemini
 as a connector ([below](#-connect-your-ai-from-the-website--no-install--اربط-الـ-ai-من-الموقع-بس)).
+**دليل الاستخدام بالعربي (تنزيل، تشغيل، وكل صفحة وأمر):** [`docs/GUIDE_AR.md`](docs/GUIDE_AR.md).
 
 | Windows 10 / 11 | macOS (Apple Silicon) | Linux (x64) |
 |---|---|---|
