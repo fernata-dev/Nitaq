@@ -6,17 +6,19 @@
 
 ## ⬇️ Download the desktop app · نزّل التطبيق
 
-No terminal, no Python: the Nitaq control center in its own window, with the Nitaq agent (Gemini) inside.
+No terminal, no Python: the Nitaq control center in its own window, with Pi before/after in one click.
 **No install at all:** make a Nitaq MCP link on **https://byhamo.bond/connect/** and add it to Claude, ChatGPT or Gemini
 as a connector ([below](#-connect-your-ai-from-the-website--no-install--اربط-الـ-ai-من-الموقع-بس)).
 **دليل الاستخدام بالعربي (تنزيل، تشغيل، وكل صفحة وأمر):** [`docs/GUIDE_AR.md`](docs/GUIDE_AR.md).
 
-| Windows 10 / 11 | macOS (Apple Silicon) | Linux (x64) |
+| System | Download | Also |
 |---|---|---|
-| [**Nitaq-Setup-Windows-x64.exe**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Setup-Windows-x64.exe) (installer) | [**Nitaq-macOS.dmg**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS.dmg) | [**Nitaq-Linux-x64.deb**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-x64.deb) (Ubuntu / Debian) |
-| [portable .exe](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Windows-x64.exe) | [.zip](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS.zip) | [.tar.gz](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-x64.tar.gz) (any distribution) |
+| Windows 10 / 11 | [**Nitaq-Setup-Windows-x64.exe**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Setup-Windows-x64.exe) (installer) | [portable .exe](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Windows-x64.exe) |
+| macOS (Apple Silicon) | [**Nitaq-macOS.dmg**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS.dmg) | [.zip](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS.zip) |
+| macOS (Intel) | [**Nitaq-macOS-Intel.dmg**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS-Intel.dmg) | [.zip](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-macOS-Intel.zip) |
+| Linux x64 | [**Nitaq-Linux-x64.deb**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-x64.deb) (Ubuntu / Debian) | [.tar.gz](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-x64.tar.gz) (any distribution: Arch, CachyOS, Fedora…) |
+| Linux ARM64 (Raspberry Pi…) | [**Nitaq-Linux-arm64.deb**](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-arm64.deb) | [.tar.gz](https://github.com/fernata-dev/Nitaq/releases/latest/download/Nitaq-Linux-arm64.tar.gz) |
 
-Not code-signed yet: Windows → *More info → Run anyway*; macOS → right-click → *Open* the first time.
 The app tells you when a newer version is out (the Linux portable app updates itself in one click, checked
 against GitHub's sha256). Settings → *Computer check* finds what is missing; the main page makes a *computer report*.
 Website: **https://byhamo.bond** · All releases: [releases](https://github.com/fernata-dev/Nitaq/releases).

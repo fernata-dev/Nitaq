@@ -330,3 +330,9 @@ def test_plain_destinations_are_not_called_runtime(ws):
     g = GuardSession(ws, home=ws.parent)
     assert "runtime_destination" not in g.check_command("curl -s https://example.com/status").rules
     assert g.check_command("ls -la").action == ALLOW
+
+
+def test_harmless_terminal_commands_do_not_ask(ws):
+    g = GuardSession(ws, home=ws.parent)
+    for cmd in ("clear", "uname -a", "du -sh .", "basename skills/skill1.md", "cut -d, -f1 notes.csv"):
+        assert g.check_command(cmd).action == ALLOW, cmd

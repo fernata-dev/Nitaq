@@ -194,8 +194,8 @@ T = {
   # ---- desktop app downloads (m24)
   "nav_dl": "التطبيق", "dl_h2": "نزّل تطبيق نِطاق — من غير ترمنال",
   "dl_p": "كل حاجة في الموقع ده في تطبيق واحد على جهازك: المساعدات والمهارات والـ Gateway وPi بزراير. بيشتغل على جهازك بس.",
-  "dl_win": "Windows 10 / 11", "dl_win_how": "نزّل المثبّت ودوس عليه مرتين: نِطاق هيتسطّب في قائمة ابدأ وعلى سطح المكتب. لو ظهرت رسالة SmartScreen: More info ثم Run anyway.",
-  "dl_mac": "macOS", "dl_mac_how": "افتح ملف DMG واسحب Nitaq لفولدر Applications، وأول مرة: كليك يمين ثم Open.",
+  "dl_win": "Windows 10 / 11", "dl_win_how": "نزّل المثبّت ودوس عليه مرتين: نِطاق هيتسطّب في قائمة ابدأ وعلى سطح المكتب.",
+  "dl_mac": "macOS", "dl_mac_how": "افتح ملف DMG واسحب Nitaq لفولدر Applications، وافتحه من هناك.",
   "dl_lin": "Linux", "dl_lin_how": "Ubuntu وDebian: ملف ‎.deb‎. وأي توزيعة تانية (Arch وCachyOS وFedora): ملف tar.gz ومعاه install.sh.",
   "dl_btn": "نزّل", "dl_alt": "أو", "dl_yours": "ده جهازك", "dl_all": "كل الإصدارات والملاحظات",
   "dl_note": "وللمطورين: pipx في قسم التثبيت.",
@@ -341,8 +341,8 @@ T = {
   # ---- desktop app downloads (m24)
   "nav_dl": "The app", "dl_h2": "Download the Nitaq app — no terminal needed",
   "dl_p": "Everything on this site in one app on your computer: agents, skills, the Gateway and Pi, with buttons. It runs on your computer only.",
-  "dl_win": "Windows 10 and 11", "dl_win_how": "Download the installer and double-click it: Nitaq goes to the Start menu and the desktop. If SmartScreen appears: More info, then Run anyway.",
-  "dl_mac": "macOS", "dl_mac_how": "Open the DMG and drag Nitaq to Applications; the first time, right-click it and choose Open.",
+  "dl_win": "Windows 10 and 11", "dl_win_how": "Download the installer and double-click it: Nitaq goes to the Start menu and the desktop.",
+  "dl_mac": "macOS", "dl_mac_how": "Open the DMG, drag Nitaq to Applications and open it from there.",
   "dl_lin": "Linux", "dl_lin_how": "Ubuntu and Debian: the .deb. Any other distribution (Arch, CachyOS, Fedora): the tar.gz with install.sh.",
   "dl_btn": "Download", "dl_alt": "or", "dl_yours": "your computer", "dl_all": "All releases and notes",
   "dl_note": "For developers: pipx in the Install section.",

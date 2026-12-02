@@ -67,7 +67,9 @@ SAFE_CMDS = {"ls", "dir", "pwd", "cat", "type", "head", "tail", "wc", "echo", "p
              "find", "tree", "mkdir", "md", "touch", "date", "whoami", "which", "where", "sort", "uniq",
              "diff", "cd", "stat", "file", "python", "python3", "py", "node", "git", "get-childitem",
              "get-content", "select-string", "new-item", "get-date", "write-output", "write-host", "gci", "gc",
-             "sls", "ni", "measure-object", "get-location", "test-path", "cp", "copy", "mv", "move"}
+             "sls", "ni", "measure-object", "get-location", "test-path", "cp", "copy", "mv", "move",
+             "clear", "cls", "true", "basename", "dirname", "realpath", "uname", "du", "df", "nproc", "less", "more",
+             "column", "cut", "tr", "nl", "rev", "seq", "sleep"}
 SCRIPT_RUNNERS = {"python", "python3", "py", "node", "bash", "sh", "zsh", "pwsh", "powershell", "deno", "bun"}
 SCRIPT_EXT = {".py", ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".ps1", ".bat", ".cmd"}
 GIT_SAFE = {"status", "log", "diff", "show", "branch", "init", "add", "commit", "rev-parse", "ls-files"}

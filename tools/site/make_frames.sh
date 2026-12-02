@@ -14,6 +14,6 @@ frame mail    docs/media/app/phone-3-xray-hidden-ar.png 960x720+100+400 ""
 frame skill   docs/media/03-scan-skill.png              860x645+31+170  -negate
 frame page    docs/media/08-mcp-proxy-taint.png         720x540+31+300  -negate
 frame tool    docs/media/07-mcp-proxy-allowlist.png     720x540+31+150  -negate
-frame agent   docs/media/09-claude-code-hook.png        520x390+31+110  -negate
+frame pi      docs/media/pi-after-dialog.png            760x570+30+280  -negate
 frame gateway docs/media/gateway-dashboard.png          590x443+589+392 -negate
 echo "wrote $out/*.png"

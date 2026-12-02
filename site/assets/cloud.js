@@ -285,7 +285,7 @@ async function refresh() {
   if (!me) return;
   try {
     const r = await api(`/api/cloud/c/${me.id}?since=${since}`);
-    for (const e of r.events) { events.push(e); since = Math.max(since, e.n); }
+    for (const e of r.events) { if (e.n <= since) continue; events.push(e); since = e.n; }   // two refreshes can overlap
     events = events.slice(-300);
     const changed = JSON.stringify([r.mode, r.pending, r.outbox, r.settings, r.tainted]) !== JSON.stringify(last && [last.mode, last.pending, last.outbox, last.settings, last.tainted]);
     const grew = r.events.length > 0;

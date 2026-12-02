@@ -102,9 +102,11 @@ Settings ← Connected Apps ← Custom apps ← **Add a custom app** والصق 
 
 | النظام | الملف | التثبيت |
 |---|---|---|
-| Windows 10/11 | `Nitaq-Setup-Windows-x64.exe` | شغّل ملف التثبيت. إن ظهرت رسالة «Windows protected your PC» اضغط *More info* ثم *Run anyway* (التطبيق غير موقّع رقميًا بعد). يظهر نِطاق في قائمة ابدأ وعلى سطح المكتب. |
-| macOS | `Nitaq-macOS.dmg` | افتح الملف واسحب Nitaq إلى Applications، ثم أول مرة: زر الفأرة الأيمن ← *Open*. |
-| Linux | `Nitaq-Linux-x64.deb` أو `.tar.gz` | `sudo apt install ./Nitaq-Linux-x64.deb`، أو فك الضغط وشغّل `Nitaq/install.sh`. |
+| Windows 10/11 | `Nitaq-Setup-Windows-x64.exe` | شغّل ملف التثبيت. يظهر نِطاق في قائمة ابدأ وعلى سطح المكتب. |
+| macOS (Apple Silicon أو Intel) | `Nitaq-macOS.dmg` أو `Nitaq-macOS-Intel.dmg` | افتح الملف واسحب Nitaq إلى Applications وافتحه من هناك. |
+| Linux (x64 أو ARM64) | `Nitaq-Linux-x64.deb` أو `.tar.gz` (وللـ ARM64: `Nitaq-Linux-arm64.*`) | `sudo apt install ./Nitaq-Linux-x64.deb`، أو فك الضغط وشغّل `Nitaq/install.sh` (Arch وCachyOS وFedora وغيرها). |
+
+**أول تشغيل:** لو Windows عرض رسالة «Windows protected your PC» اضغط *More info* ثم *Run anyway*. ولو macOS قال إنه لا يستطيع التحقق من التطبيق: الإعدادات ← الخصوصية والأمان ← *Open Anyway*. ده بيحصل مرة واحدة بس.
 
 ### 4.2 صفحات التطبيق
 افتح نِطاق من قائمة البرامج. يقرأ جهازك أول مرة (نحو نصف دقيقة) ثم تظهر:
