@@ -50,7 +50,7 @@ def config_text(info: dict) -> str:
       claude.ai: Settings → Connectors → Add custom connector.
    The secret part of the URL is the only key: share it with nobody. Rotate it with --new-token.
 
-2) Local MCP URL (agents on this computer, MCP Inspector, `nitaq agent --mcp`):
+2) Local MCP URL (agents on this computer, MCP Inspector, `pi mcp add nitaq --url ...`):
         {info['mcp']}
 
 3) Local agents over stdio (Claude Desktop / Claude Code / Gemini CLI config):
@@ -71,8 +71,9 @@ def config_text(info: dict) -> str:
 
 
 def main(a) -> int:
-    from nitaq.agent.ui import c, init_color
-    from nitaq.gateway.server import Gateway, Upstream, load_tokens, serve_http, serve_stdio, state_dir, write_info
+    from nitaq.colors import c, init_color
+    from nitaq.gateway.server import (Gateway, HttpUpstream, Upstream, load_tokens, serve_http, serve_stdio, state_dir,
+                                      write_info)
     init_color(None if not a.stdio else False)
     home = Path(a.home).expanduser() if getattr(a, "home", None) else None
     act = a.action or "serve"
@@ -109,6 +110,12 @@ def main(a) -> int:
     cmd = [x for x in (a.upstream or []) if x != "--"]
     if cmd:
         up = Upstream(cmd)
+    elif getattr(a, "upstream_url", None):
+        try:
+            up = HttpUpstream(a.upstream_url)
+        except (ValueError, OSError, RuntimeError) as e:
+            _say(f"cannot reach the upstream MCP server: {e}")
+            return 1
     gw = Gateway(home, up)
     try:
         srv = serve_http(gw, host, a.port, tokens, tuple(getattr(a, "allow_origin", None) or ()))
@@ -130,7 +137,7 @@ def main(a) -> int:
                 up.close()
     _say("")
     _say("  " + c("▛▜ نِطاق Gateway", "bteal") + c("  · MCP server for AI agents (local and cloud)", "grey"))
-    _say("  " + c("back end: ", "grey") + ("demo mailbox + drive (fake data)" if not up else "upstream: " + " ".join(cmd)))
+    _say("  " + c("back end: ", "grey") + ("demo mailbox + drive (fake data)" if not up else "upstream: " + (" ".join(cmd) if cmd else a.upstream_url)))
     _say("  " + c("MCP URL (this computer): ", "grey") + info["mcp"])
     _say("  " + c("approvals dashboard:     ", "grey") + c(info["admin"], "bold"))
     _say("  " + c("cloud AI (claude.ai …):  ", "grey") + f"cloudflared tunnel --url http://127.0.0.1:{a.port}")

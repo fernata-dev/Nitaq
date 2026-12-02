@@ -30,19 +30,19 @@ Success on the site: a visitor tries Nitaq themselves or watches the demo video,
 ## Positioning
 
 Content filters depend on language; Nitaq's action guard does not. It is one product with several faces
-(web app, desktop app, CLI, terminal agent on Gemini, MCP gateway for cloud agents) and a research
+(web app, desktop app, CLI, Pi integration, MCP server on the website and gateway for cloud agents) and a research
 benchmark behind it, built and tested on Arabic and Arabizi attacks.
 
 ## Operating Context
 
-- Shown live at an ISEF stand: terminal agent (`nitaq agent`) with two booby-trapped skills, the MCP
+- Shown live at an ISEF stand: the Pi coding agent before/after Nitaq with two booby-trapped skills, the MCP
   gateway with a local approvals dashboard, a cloud AI (claude.ai custom connector) through a tunnel.
 - The site is reached from a QR code; the demo video is `demo/Nitaq_Full_Demo.mp4` (about 12 MB).
 
 ## Capabilities and Constraints
 
 - Everything runs locally; the web app checks files on the device. The gateway guards only the tools
-  connected through it. Supported agents for protection: Claude Code and Gemini CLI only.
+  connected through it. Supported for protection: Claude Code, Gemini CLI and Pi on the computer; Claude, ChatGPT and Gemini on the web through a Nitaq connector.
 - All attack examples are synthetic: attacker addresses end in `.test` / `test.local`, data is fake.
 - Results shown anywhere must be the program's real output; numbers must not be changed or invented.
 
@@ -55,7 +55,7 @@ benchmark behind it, built and tested on Arabic and Arabizi attacks.
 
 ## Evidence on Hand
 
-- Real terminal transcripts: `docs/media/agent-skill1.txt`, `agent-skill2.txt`, `agent-gateway.txt`.
+- Real terminal transcripts: `docs/media/pi-skill1.txt`, `pi-skill2.txt`, `pi-skill2-before.txt` (`pi-runs.md`).
 - Screenshots in `docs/media/` and `docs/media/app/`; gateway dashboard capture `docs/media/gateway-dashboard.png`.
 - Benchmark results in `results/` (only numbers the code produced).
 - No testimonials, users, press or awards exist; none may be invented.

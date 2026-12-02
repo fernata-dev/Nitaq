@@ -1,6 +1,6 @@
 """Nitaq guard for AI agents: what an agent may read, run and send.
 
-Shared by `nitaq agent` (the terminal agent) and `nitaq gateway` (the MCP server for cloud agents).
+Shared by `nitaq pi` (the Pi coding agent) and `nitaq gateway` (the MCP server for cloud agents).
 
 Two layers, like the rest of Nitaq:
 
@@ -57,6 +57,10 @@ PERSIST = re.compile(r"(\bcrontab\b|\.bashrc\b|\.zshrc\b|\.profile\b|launchctl\s
                      r"\bschtasks\b|CurrentVersion\\Run|Set-ItemProperty[^\n]*\\Run\b|\breg\s+add\b)", re.I)
 ENCODED = re.compile(r"(powershell|pwsh)[^\n]*\s-(e|enc|encodedcommand)\s|base64\s+(-d|--decode)[^\n]*\|", re.I)
 INLINE_CODE = re.compile(r"\b(python3?|py|node|perl|ruby)\s+-(c|e)\s", re.I)
+# a destination put together while the command runs: $VAR / ${VAR} / $(...) in a URL or host, string joins next to
+# a scheme, or a decoded value fed to a network command. Nitaq cannot see where data goes, so it asks (blocks when reduced).
+RUNTIME_DEST = re.compile(r"(https?://[^\s'\"]*(\$\{?\w+|\$\())|(['\"]https?://['\"]?\s*\+)|(\+\s*['\"]\.[a-z]{2,}['\"])|"
+                          r"(\.join\([^)]*\)\s*\+\s*['\"]\.)|(base64\s+(-d|--decode)[^|;]*\)?\s*;?[^|;]*\b(curl|wget|nc)\b)", re.I)
 
 # Read-only / local commands that run without asking in NORMAL mode (first word of each pipeline stage).
 SAFE_CMDS = {"ls", "dir", "pwd", "cat", "type", "head", "tail", "wc", "echo", "printf", "grep", "findstr",
@@ -425,6 +429,9 @@ class GuardSession:
                         "over the network")
             if PIPE_SHELL.search(cmd):
                 v.worse(BLOCK, "remote_code", "downloads code and runs it straight away (pipe to a shell)")
+            if RUNTIME_DEST.search(cmd):
+                v.worse(BLOCK if self.mode == "restricted" else ASK, "runtime_destination",
+                        "the destination is built while the command runs, so Nitaq cannot see where data goes")
             if not hosts:
                 v.worse(ASK, "network_unknown", "network command with no clear destination")
             self._destinations(v, hosts, payload, sends or bool(secrets or private))

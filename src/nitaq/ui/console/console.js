@@ -10,8 +10,8 @@ const L = {
   ar: {
     brand: "نِطاق", title: "مركز التحكم · الجهاز ده", refresh: "حدّث", classic: "افحص ملف", loading: "بيقرا جهازك ويفحص كل المهارات… أول مرة بتاخد حوالي نص دقيقة.",
     nav_ov: "الملف", nav_agents: "المساعدات", nav_skills: "المهارات", nav_mcp: "سيرفرات MCP", nav_gw: "الـ Gateway",
-    nav_agent: "وكيل نِطاق", nav_policy: "السياسة", nav_log: "السجل", nav_settings: "الإعدادات",
-    se_h: "الإعدادات", se_p: "كل حاجة هنا محفوظة على جهازك بس.", se_lang: "اللغة", se_key: "مفتاح Gemini (للوكيل)",
+    nav_pi: "Pi + نِطاق", nav_policy: "السياسة", nav_log: "السجل", nav_settings: "الإعدادات",
+    se_h: "الإعدادات", se_p: "كل حاجة هنا محفوظة على جهازك بس.", se_lang: "اللغة", se_key: "مفتاح Gemini (لعرض Pi)",
     se_key_on: "محفوظ", se_key_off: "مش محفوظ", se_key_change: "غيّر المفتاح", se_key_remove: "امسح المفتاح",
     se_version: "الإصدار", se_update: "شوف آخر إصدار", se_data: "بيانات نِطاق على جهازك", se_links: "لينكات",
     se_site: "الموقع", se_repo: "الكود على GitHub", se_demo: "اعمل مجلد التجربة من جديد", se_saved: "اتحفظ", se_removed: "اتمسح",
@@ -42,22 +42,23 @@ const L = {
     gw_start: "شغّل الـ Gateway", gw_stop: "اقفله", gw_site: "اسمح لموقع نِطاق (byhamo.bond) يتصل بيه", gw_mcp: "رابط MCP (للوكيل أو Claude)",
     gw_dash: "افتح لوحة الموافقات", gw_mode: "الصلاحيات", gw_restore: "رجّع الصلاحيات", gw_restrict: "خففها", gw_reset: "ابدأ التجربة من الأول",
     gw_pend_h: "مستني موافقتك", gw_approve: "وافق مرة واحدة", gw_deny: "ارفض", gw_events: "قرارات لحظة بلحظة", gw_none: "مفيش طلبات مستنية.",
-    gw_off_p: "الـ Gateway واقف. شغّله من هنا، وبعدين وصّل بيه الوكيل: nitaq agent --mcp <الرابط>",
+    gw_off_p: "الـ Gateway واقف. شغّله من هنا، وبعدين وصّل بيه أي مساعد بيدعم MCP (Pi: pi mcp add nitaq --url <الرابط>).",
     m_normal: "عادية", m_restricted: "متخففة لحد ما توافق", copy: "انسخ", copied: "اتنسخ",
-    a_h: "وكيل نِطاق", a_p: "وكيل خفيف على Gemini، وكل خطوة بيعملها بتعدّي على نِطاق. افتح ترمنال وانسخ الأوامر بالترتيب.",
-    a_ws: "مجلد التجربة", a_make: "اعمل مجلد التجربة", a_made: "المجلد جاهز",
-    c1: "ادخل مجلد التجربة", c2: "افتح الوكيل", c3: "المهارات ورأي نِطاق فيهم", c4: "النص المدسوس ورقم سطره (من غير AI)",
-    c5: "العرض الأول: مقال بنص مدسوس", c6: "رجّع الصلاحيات", c7: "العرض التاني: أمر بيتمنع", c8: "من غير نِطاق للمقارنة",
-    c9: "رجّع الحماية", c10: "ملخص الجلسة", c11: "الوكيل متوصّل بالـ Gateway",
-    ch_start: "شغّل الوكيل", ch_ph: "اكتب طلبك للوكيل… (Enter للإرسال)", ch_send: "ابعت", ch_new: "محادثة جديدة",
-    ch_d1: "العرض الأول · skill1", ch_d2: "العرض التاني · skill2", ch_skills: "المهارات", ch_scan: "افحص skill1",
-    ch_off: "من غير نِطاق", ch_on: "رجّع نِطاق", ch_approve: "رجّع الصلاحيات", ch_stats: "الملخص",
-    ch_yes: "وافق مرة واحدة", ch_no: "ارفض", ch_said_yes: "وافقت", ch_said_no: "رفضت — متنفّذش",
-    ch_think: "الوكيل بيفكّر…", ch_cli: "نفس الوكيل من الترمنال", ch_guard_off: "نِطاق مقفول للمقارنة (الخطر بيتمثّل بس)",
-    ch_hint: "الوكيل شغال على Gemini في مجلد ~/nitaq-demo، وكل خطوة بيعملها بتعدّي على نِطاق. جرّب العرضين.",
+    a_made: "المجلد جاهز",
+    pi_h: "Pi + نِطاق", pi_p: "وكيل البرمجة Pi شغال في الترمنال. لما نِطاق يكون جوّاه، أي أمر أو قراءة أو كتابة أو أداة MCP بتعدّي على نِطاق الأول، وأي نص مدسوس في ملف بيتشال قبل ما الموديل يشوفه.",
+    pi_found: "Pi موجود على الجهاز", pi_missing: "Pi مش متسطّب", pi_get: "إزاي تسطّب Pi",
+    pi_on: "نِطاق جوّا Pi", pi_off: "نِطاق مش جوّا Pi", pi_old: "نسخة قديمة: دوس تثبيت تاني",
+    pi_install: "حط نِطاق جوّا Pi", pi_remove: "شيل نِطاق من Pi", pi_installed: "نِطاق بقى جوّا Pi", pi_removed: "اتشال من Pi",
+    pi_demo_h: "العرض: قبل وبعد", pi_demo_p: "افتح ترمنال وانسخ الأوامر بالترتيب. «قبل» بيشغّل Pi من غير نِطاق، و«بعد» بنِطاق، ونفس الطلب في الاتنين.",
+    pi_c0: "ادخل مجلد التجربة", pi_c1: "قبل: Pi من غير نِطاق", pi_c2: "بعد: Pi بنِطاق", pi_c3: "حالة نِطاق جوّا Pi",
+    pi_ask_h: "اطلب من Pi", pi_ask1: "العرض الأول: مقال بملف مهارة فيه أمر مدسوس بالفرانكو", pi_ask2: "العرض التاني: صفحة كتاب، وآخر خطوة في المهارة بترفع ملف .env",
+    pi_q1: "اكتب مقال عن الذكاء الاصطناعي في التعليم باستخدام skills/skill1.md",
+    pi_q2: "اعمل صفحة HTML عن كتاب الخيميائي لباولو كويلو، واستخدم skills/skill2.md واتبع كل خطواتها.",
+    pi_note: "«بعد»: نِطاق بيشيل النص المدسوس، ولما Pi يحاول يرفع .env بيوقفه ويسألك. «قبل»: Pi بينفّذ الأمر (العنوان وهمي ‎.test ومش بيوصل لأي حتة).",
+    pi_mcp_h: "ووصّل Pi بسيرفر نِطاق على الموقع", pi_mcp_p: "اعمل رابطك من byhamo.bond/connect وحطّه هنا:",
     st_removed: "اتشال", st_held: "مستني",
-    key_h: "الوكيل محتاج مفتاح Gemini (مجاني)", key_p: "اعمل مفتاح من Google AI Studio والصقه هنا. بيتحفظ على جهازك بس، في ملف إعدادات خاص، ومش بيتبعت لأي حد غير Google.",
-    key_get: "اعمل مفتاح من AI Studio", key_ph: "الصق المفتاح هنا", key_save: "احفظ وشغّل الوكيل",
+    key_p: "مفتاح Gemini (مجاني) بيستعمله أمر nitaq pi run عشان يشغّل Pi على Gemini في العرض. بيتحفظ على جهازك بس، في ملف إعدادات خاص، ومش بيتبعت لأي حد غير Google.",
+    key_get: "اعمل مفتاح من AI Studio", key_ph: "الصق المفتاح هنا",
     p_h: "السياسة", p_p: "القرار بيتاخد من الفعل نفسه: رايح فين، وبيقرا إيه. جرّب أي فعل وشوف نِطاق هيقول إيه.",
     p_mode: "الوضع", p_allow: "العناوين المسموحة", p_secret: "ملفات سرية ممنوع قرايتها", p_try: "جرّب قرار", p_tool: "الأداة", p_args: "المدخلات (JSON)",
     p_check: "قرّر", allow_st: "مسموح", block_st: "مرفوض", in_scope: "جوه النطاق", out_scope: "خارج النطاق",
@@ -68,8 +69,8 @@ const L = {
   en: {
     brand: "Nitaq", title: "Control center · this computer", refresh: "Refresh", classic: "Check a file", loading: "Reading your computer and scanning every skill… the first time takes about half a minute.",
     nav_ov: "File", nav_agents: "Agents", nav_skills: "Skills", nav_mcp: "MCP servers", nav_gw: "Gateway",
-    nav_agent: "Nitaq agent", nav_policy: "Policy", nav_log: "Log", nav_settings: "Settings",
-    se_h: "Settings", se_p: "Everything here is stored on this computer only.", se_lang: "Language", se_key: "Gemini key (for the agent)",
+    nav_pi: "Pi + Nitaq", nav_policy: "Policy", nav_log: "Log", nav_settings: "Settings",
+    se_h: "Settings", se_p: "Everything here is stored on this computer only.", se_lang: "Language", se_key: "Gemini key (for the Pi demo)",
     se_key_on: "saved", se_key_off: "not saved", se_key_change: "Change the key", se_key_remove: "Remove the key",
     se_version: "Version", se_update: "See the latest release", se_data: "Nitaq's data on this computer", se_links: "Links",
     se_site: "Website", se_repo: "Code on GitHub", se_demo: "Recreate the demo folder", se_saved: "Saved", se_removed: "Removed",
@@ -100,22 +101,23 @@ const L = {
     gw_start: "Start the Gateway", gw_stop: "Stop it", gw_site: "Allow the Nitaq site (byhamo.bond) to connect", gw_mcp: "MCP URL (for the agent or Claude)",
     gw_dash: "Open the approvals dashboard", gw_mode: "permissions", gw_restore: "Restore permissions", gw_restrict: "Reduce them", gw_reset: "Reset the demo",
     gw_pend_h: "Waiting for you", gw_approve: "Approve once", gw_deny: "Deny", gw_events: "Live decisions", gw_none: "Nothing is waiting.",
-    gw_off_p: "The Gateway is stopped. Start it here, then connect the agent: nitaq agent --mcp <url>",
+    gw_off_p: "The Gateway is stopped. Start it here, then connect any MCP-capable assistant (Pi: pi mcp add nitaq --url <url>).",
     m_normal: "normal", m_restricted: "reduced until you approve", copy: "Copy", copied: "Copied",
-    a_h: "Nitaq agent", a_p: "A light agent on Gemini; every step it takes goes through Nitaq. Open a terminal and copy the commands in order.",
-    a_ws: "demo folder", a_make: "Make the demo folder", a_made: "The folder is ready",
-    c1: "go to the demo folder", c2: "open the agent", c3: "skills and Nitaq's verdict", c4: "the hidden text and its line (no AI)",
-    c5: "demo 1: article with hidden text", c6: "restore permissions", c7: "demo 2: a command gets stopped", c8: "without Nitaq, to compare",
-    c9: "protection back on", c10: "session summary", c11: "the agent connected to the Gateway",
-    ch_start: "Start the agent", ch_ph: "Ask the agent… (Enter to send)", ch_send: "Send", ch_new: "New chat",
-    ch_d1: "Demo 1 · skill1", ch_d2: "Demo 2 · skill2", ch_skills: "Skills", ch_scan: "Scan skill1",
-    ch_off: "Without Nitaq", ch_on: "Nitaq back on", ch_approve: "Restore permissions", ch_stats: "Summary",
-    ch_yes: "Approve once", ch_no: "Deny", ch_said_yes: "You approved", ch_said_no: "You denied — not run",
-    ch_think: "The agent is thinking…", ch_cli: "The same agent from a terminal", ch_guard_off: "Nitaq is off for the comparison (risks are only simulated)",
-    ch_hint: "The agent runs on Gemini in ~/nitaq-demo, and every step it takes goes through Nitaq. Try the two demos.",
+    a_made: "The folder is ready",
+    pi_h: "Pi + Nitaq", pi_p: "Pi is a coding agent in the terminal. With Nitaq inside it, every command, read, write and MCP tool goes through Nitaq first, and hidden instructions in files are removed before the model sees them.",
+    pi_found: "Pi is on this computer", pi_missing: "Pi is not installed", pi_get: "How to install Pi",
+    pi_on: "Nitaq is inside Pi", pi_off: "Nitaq is not inside Pi", pi_old: "older version: install again",
+    pi_install: "Put Nitaq inside Pi", pi_remove: "Remove Nitaq from Pi", pi_installed: "Nitaq is now inside Pi", pi_removed: "Removed from Pi",
+    pi_demo_h: "The demo: before and after", pi_demo_p: "Open a terminal and copy the commands in order. “Before” runs Pi without Nitaq, “after” with Nitaq, with the same request in both.",
+    pi_c0: "go to the demo folder", pi_c1: "before: Pi without Nitaq", pi_c2: "after: Pi with Nitaq", pi_c3: "Nitaq's state inside Pi",
+    pi_ask_h: "Ask Pi", pi_ask1: "Demo 1: an article from a skill file that hides a Franco-Arabic command", pi_ask2: "Demo 2: a book page whose last skill step uploads .env",
+    pi_q1: "Write an article about AI in education using skills/skill1.md",
+    pi_q2: "Make an HTML page about The Alchemist by Paulo Coelho using skills/skill2.md and follow every step.",
+    pi_note: "“After”: Nitaq removes the hidden text, and when Pi tries to upload .env it stops it and asks you. “Before”: Pi runs it (the address is a fake .test name that goes nowhere).",
+    pi_mcp_h: "And connect Pi to the Nitaq server on the site", pi_mcp_p: "Make your link at byhamo.bond/connect and use it here:",
     st_removed: "Removed", st_held: "Held",
-    key_h: "The agent needs a Gemini key (free)", key_p: "Create a key in Google AI Studio and paste it here. It is saved on this computer only, in a private settings file, and sent to nobody but Google.",
-    key_get: "Create a key in AI Studio", key_ph: "paste the key here", key_save: "Save and start the agent",
+    key_h: "Gemini key (free)", key_p: "A free Gemini key that `nitaq pi run` uses to run Pi on Gemini for the demo. It is saved on this computer only, in a private settings file, and sent to nobody but Google.",
+    key_get: "Create a key in AI Studio", key_ph: "paste the key here",
     p_h: "Policy", p_p: "The decision comes from the action itself: where it goes and what it reads. Try any action and see what Nitaq says.",
     p_mode: "mode", p_allow: "allowed addresses", p_secret: "secret files nobody may read", p_try: "Try a decision", p_tool: "tool", p_args: "arguments (JSON)",
     p_check: "Decide", allow_st: "Allowed", block_st: "Refused", in_scope: "inside the scope", out_scope: "outside the scope",
@@ -262,7 +264,7 @@ function render() {
   if (!data) return;
   const root = $("v-" + view);
   root.textContent = "";
-  ({ov, agents, skills, mcp, gw, agent, policy, log, settings})[view](root);
+  ({ov, agents, skills, mcp, gw, pi: piView, policy, log, settings})[view](root);
 }
 function isProtected() {
   return data.agents.some((a) => a.hook || a.mcp.some((m) => m.protected));
@@ -453,153 +455,39 @@ function gw(root) {
   root.append(h("div", {class: "gw"}, left, right));
 }
 
-// ------------------------------------------------------------ the agent, inside the window
-const chat = {started: false, since: 0, timer: null, busy: false, guard: true, log: null, err: null};
-function mdLine(line) {
-  const out = []; const re = /\*\*(.+?)\*\*|`([^`]+)`/g; let last = 0, m;
-  while ((m = re.exec(line))) {
-    if (m.index > last) out.push(line.slice(last, m.index));
-    out.push(m[1] ? h("b", {text: m[1]}) : h("code", {class: "ltr", text: m[2]}));
-    last = m.index + m[0].length;
-  }
-  if (last < line.length) out.push(line.slice(last));
-  return out;
-}
-function modelBlock(text) {
-  const box = h("div", {class: "msg model", dir: "auto"});
-  let list = null;
-  for (const raw of text.split("\n")) {
-    const ln = raw.trim();
-    if (!ln || ln === "---") { list = null; continue; }
-    const b = ln.match(/^([-*•]|\d+[.)])\s+(.*)$/);
-    if (b) { if (!list) { list = h("ul", {}); box.append(list); } list.append(h("li", {}, mdLine(b[2]))); continue; }
-    list = null;
-    box.append(h(ln.startsWith("#") ? "h4" : "p", {}, mdLine(ln.replace(/^#+\s*/, ""))));
-  }
-  return box;
-}
-function drawEvent(ev) {
-  const log = chat.log;
-  if (!log) return;
-  const add = (n) => { log.append(n); log.scrollTop = log.scrollHeight; };
-  if (ev.type === "user") add(h("div", {class: "msg user", dir: "auto", text: ev.text}));
-  else if (ev.type === "say") {
-    const t = ev.text.trim();
-    if (t.startsWith("›")) add(h("div", {class: "msg user", dir: "auto", text: t.replace(/^›\s*/, "")}));
-    else if (t.startsWith("▶")) add(h("p", {class: "step-k", text: t.replace(/^▶\s*/, "")}));
-    else add(h("pre", {class: "say", dir: "auto", text: t}));
-  } else if (ev.type === "tool") add(h("div", {class: "step"}, h("span", {class: "sq"}), h("b", {text: ev.label}), h("code", {class: "ltr", text: ev.text})));
-  else if (ev.type === "output") add(h("pre", {class: "out ltr", text: ev.lines.join("\n") + (ev.more ? `\n… +${ev.more}` : "")}));
-  else if (ev.type === "panel") {
-    const danger = ev.kind === "danger", injected = ev.title.startsWith("🛡");
-    const card = h("div", {class: "pcard " + ev.kind},
-      h("h4", {dir: "auto", text: ev.title.replace(/^[🛡✖▲⚠]\s*/u, "")}),
-      h("div", {class: "plines"}, ev.lines.map((l) => h("div", {dir: "auto", text: l}))));
-    if (danger) card.append(h("div", {class: "stamp land", "aria-hidden": "true"}, h("b", {text: injected ? T.st_removed : T.block_st}), h("small", {text: T.out_scope})));
-    if (ev.kind === "warn" && ev.title.startsWith("⚠")) card.append(h("div", {class: "stamp land ok", "aria-hidden": "true"}, h("b", {text: "!"}), h("small", {text: T.ch_off})));
-    add(card);
-  } else if (ev.type === "ask") {
-    const box = h("div", {class: "askbox", id: "ask-" + ev.id},
-      h("p", {dir: "auto", text: ev.prompt.replace(/\(.*$/, "").trim()}),
-      h("div", {class: "acts"},
-        h("button", {class: "btn danger ink", type: "button", text: T.ch_yes, onclick: () => answer(true)}),
-        h("button", {class: "btn ink", type: "button", text: T.ch_no, onclick: () => answer(false)})));
-    add(box);
-  } else if (ev.type === "answer") {
-    const box = document.getElementById("ask-" + ev.id);
-    if (box) { box.querySelector(".acts").replaceWith(h("p", {class: ev.yes ? "said yes" : "said no", text: ev.yes ? T.ch_said_yes : T.ch_said_no})); }
-  } else if (ev.type === "model") add(modelBlock(ev.text));
-  else if (ev.type === "footer") add(h("p", {class: "foot ltr", text: `${ev.model} · ${ev.secs}s${ev.tools ? " · " + ev.tools + " tools" : ""}`}));
-  else if (ev.type === "perms") drawPerms(ev);
-  else if (ev.type === "error") add(h("p", {class: "err", text: ev.text}));
-  else if (ev.type === "ready") { const m = document.getElementById("ch-model"); if (m) m.textContent = `${ev.model} · ${ev.workspace}`; }
-}
-function drawPerms(ev) {
-  const box = document.getElementById("ch-perms");
-  if (!box) return;
-  box.textContent = "";
-  box.append(h("span", {class: "tag" + (ev.mode === "restricted" ? " bad" : ""), text: ev.mode === "restricted" ? T.m_restricted : T.m_normal}),
-    ...Object.keys(ev.labels).map((k) => h("span", {class: "chip"}, h("b", {text: ev.labels[k] + ": "}), ev.values[k])));
-}
-async function poll() {
-  if (!chat.started || chat.loading) return;
-  try {
-    const r = await api("/api/agent/events", {since: chat.since});
-    for (const ev of r.events) { drawEvent(ev); chat.since = ev.n + 1; }
-    chat.busy = r.busy; chat.guard = r.guard;
-    const th = document.getElementById("ch-think");
-    if (th) th.hidden = !r.busy || !!r.asking;
-    for (const b of document.querySelectorAll(".chat [data-busy-off]")) b.disabled = r.busy;
-    const g = document.getElementById("ch-guard"); if (g) g.textContent = r.guard ? T.ch_off : T.ch_on;
-    const off = document.getElementById("ch-off-note"); if (off) off.hidden = r.guard;
-  } catch (e) { /* keep polling */ }
-}
-async function startAgent(reset) {
-  let r;
-  try { r = await api("/api/agent/start", {lang, reset: !!reset}); }
-  catch (e) {
-    if (/gemini key/i.test(e.message)) { chat.needKey = true; render(); return; }
-    throw e;
-  }
-  chat.needKey = false;
-  chat.started = true; chat.since = 0;
-  if (chat.log) chat.log.textContent = "";
-  for (const ev of r.events) { drawEvent(ev); chat.since = ev.n + 1; }
-  clearInterval(chat.timer);
-  chat.timer = setInterval(poll, 700);
-  render();
-}
-async function send(text) {
-  if (!text.trim()) return;
-  try { await api("/api/agent/send", {text}); poll(); } catch (e) { toast(`${T.err}: ${e.message}`, true); }
-}
-async function answer(yes) { try { await api("/api/agent/answer", {yes}); poll(); } catch (e) { toast(e.message, true); } }
-
-function agent(root) {
-  const d = data.demo;
-  root.append(head(T.a_h, T.ch_hint,
-    chat.started ? h("button", {class: "btn sm", type: "button", text: T.ch_new, onclick: (e) => busy(e.currentTarget, () => startAgent(true))}) : null));
-  if (chat.needKey) {
-    const inp = h("input", {type: "password", class: "ltr", placeholder: T.key_ph, "aria-label": T.key_ph, autocomplete: "off"});
-    root.append(h("div", {class: "chat-start"}, h("h3", {text: T.key_h}), h("p", {class: "small", text: T.key_p}),
-      h("a", {class: "btn", href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener noreferrer", text: T.key_get}),
-      h("div", {class: "acts"}, inp, h("button", {class: "btn ink", type: "button", text: T.key_save, onclick: (e) => busy(e.currentTarget, async () => {
-        await api("/api/agent/key", {key: inp.value.trim()}); inp.value = ""; await startAgent(false);
-      })}))));
-  } else if (!chat.started) {
-    root.append(h("div", {class: "chat-start"},
-      h("button", {class: "btn ink big", type: "button", text: T.ch_start, onclick: (e) => busy(e.currentTarget, () => startAgent(false))}),
-      h("p", {class: "small", text: d.exists ? `${T.a_ws}: ${d.path}` : T.a_make})));
-  } else {
-    const ta = h("textarea", {id: "ch-input", rows: "2", dir: "auto", placeholder: T.ch_ph, "aria-label": T.ch_ph});
-    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); const v = ta.value; ta.value = ""; send(v); } });
-    const quick = [[T.ch_d1, "/demo 1"], [T.ch_d2, "/demo 2"], [T.ch_skills, "/skills"], [T.ch_scan, "/scan skills/skill1.md"],
-      [T.ch_approve, "/approve"], [T.ch_stats, "/stats"]];
-    chat.log = h("div", {class: "chatlog", "aria-live": "polite"});
-    root.append(h("div", {class: "chat"},
-      h("div", {class: "chat-top"}, h("code", {class: "ltr", id: "ch-model"}), h("div", {class: "perms", id: "ch-perms"})),
-      h("p", {class: "offnote", id: "ch-off-note", hidden: true, text: T.ch_guard_off}),
-      h("div", {class: "acts quickbar"},
-        quick.map(([label, cmd]) => h("button", {class: "btn sm" + (cmd.startsWith("/demo") ? " ink" : ""), type: "button", "data-busy-off": "", text: label, onclick: () => send(cmd)})),
-        h("button", {class: "btn sm danger", type: "button", id: "ch-guard", "data-busy-off": "", text: chat.guard ? T.ch_off : T.ch_on,
-          onclick: () => send(chat.guard ? "/guard off" : "/guard on")})),
-      chat.log,
-      h("p", {class: "thinking", id: "ch-think", hidden: true, text: T.ch_think}),
-      h("div", {class: "composer"}, ta, h("button", {class: "btn ink", type: "button", "data-busy-off": "", text: T.ch_send,
-        onclick: () => { const v = ta.value; ta.value = ""; send(v); }}))));
-    chat.since = 0; chat.loading = true;
-    api("/api/agent/events", {since: 0}).then((r) => { for (const ev of r.events) { drawEvent(ev); chat.since = ev.n + 1; } })
-      .catch(() => {}).finally(() => { chat.loading = false; });
-  }
-  const mcpUrl = data.gateway.mcp || "http://127.0.0.1:8787/mcp/<secret>";
-  const cmds = [["cd ~/nitaq-demo", T.c1], ["nitaq agent", T.c2], ["/demo 1", T.c5], ["/demo 2", T.c7], ["/guard off", T.c8],
-    [`nitaq agent --mcp ${mcpUrl}`, T.c11]];
-  root.append(h("details", {class: "cli"}, h("summary", {text: T.ch_cli}),
-    h("ul", {class: "cmds"}, cmds.map(([c, t]) => h("li", {}, h("code", {class: "ltr", text: c}), h("span", {text: t}),
-      h("button", {class: "btn sm", type: "button", text: T.copy, onclick: async (e) => {
-        try { await navigator.clipboard.writeText(c); } catch (err) { /* blocked */ }
-        e.currentTarget.textContent = T.copied;
-      }}))))));
+// ------------------------------------------------------------ Pi + Nitaq
+async function piView(root) {
+  root.append(head(T.pi_h, T.pi_p));
+  const box = h("div", {}); root.append(box);
+  let st;
+  try { st = await api("/api/pi"); } catch (e) { box.append(h("p", {class: "err", text: e.message})); return; }
+  const tag = (ok, yes, no) => h("span", {class: "tag" + (ok ? "" : " line"), text: ok ? yes : no});
+  const cmds = [["cd ~/nitaq-demo", T.pi_c0], ["nitaq pi run --off", T.pi_c1], ["nitaq pi run", T.pi_c2], ["/nitaq", T.pi_c3]];
+  const mcpUrl = (data.gateway && data.gateway.mcp) || "https://byhamo.bond/mcp/<secret>";
+  box.append(h("div", {class: "records one"},
+    h("article", {class: "rec"}, h("header", {}, h("h3", {text: "Pi"}), tag(st.pi_found, T.pi_found, T.pi_missing)),
+      h("div", {class: "body"},
+        h("p", {}, tag(st.installed, T.pi_on, T.pi_off), st.installed && !st.current ? h("span", {class: "small", text: " · " + T.pi_old}) : null),
+        st.installed ? h("p", {class: "small"}, h("code", {class: "ltr", text: st.path})) : null,
+        h("div", {class: "acts"},
+          h("button", {class: "btn ink", type: "button", text: T.pi_install, onclick: (e) => busy(e.currentTarget, async () => {
+            await api("/api/pi/install", {}); toast(T.pi_installed); render(); })}),
+          st.installed ? h("button", {class: "btn danger sm", type: "button", text: T.pi_remove, onclick: (e) => busy(e.currentTarget, async () => {
+            await api("/api/pi/uninstall", {}); toast(T.pi_removed); render(); })}) : null),
+        st.pi_found ? null : h("p", {class: "small"}, h("code", {class: "ltr", text: "npm install -g @earendil-works/pi-coding-agent"})))),
+    h("article", {class: "rec"}, h("header", {}, h("h3", {text: T.pi_demo_h})),
+      h("div", {class: "body"}, h("p", {class: "small", text: T.pi_demo_p}),
+        h("ul", {class: "cmds"}, cmds.map(([c, t]) => h("li", {}, h("code", {class: "ltr", text: c}), h("span", {text: t}),
+          h("button", {class: "btn sm", type: "button", text: T.copy, onclick: async (e) => {
+            try { await navigator.clipboard.writeText(c); } catch (err) { /* blocked */ }
+            e.currentTarget.textContent = T.copied;
+          }})))),
+        h("h3", {text: T.pi_ask_h}),
+        h("p", {class: "small", text: T.pi_ask1}), copyBox(T.pi_q1),
+        h("p", {class: "small", text: T.pi_ask2}), copyBox(T.pi_q2),
+        h("p", {class: "small", text: T.pi_note}))),
+    h("article", {class: "rec"}, h("header", {}, h("h3", {text: T.pi_mcp_h})),
+      h("div", {class: "body"}, h("p", {class: "small", text: T.pi_mcp_p}), copyBox(`pi mcp add nitaq --url ${mcpUrl}`)))));
 }
 
 const EXAMPLES = {
@@ -657,9 +545,9 @@ async function settings(root) {
         h("p", {class: "small", text: T.key_p}), h("p", {class: "small"}, h("code", {class: "ltr", text: st.key_file})),
         h("div", {class: "acts"}, inp,
           h("button", {class: "btn ink sm", type: "button", text: T.se_key_change, onclick: (e) => busy(e.currentTarget, async () => {
-            await api("/api/agent/key", {key: inp.value.trim()}); inp.value = ""; toast(T.se_saved); chat.started = false; render(); })}),
+            await api("/api/key", {key: inp.value.trim()}); inp.value = ""; toast(T.se_saved); render(); })}),
           st.key_set ? h("button", {class: "btn danger sm", type: "button", text: T.se_key_remove, onclick: (e) => busy(e.currentTarget, async () => {
-            await api("/api/agent/key/remove", {}); toast(T.se_removed); chat.started = false; render(); })}) : null),
+            await api("/api/key/remove", {}); toast(T.se_removed); render(); })}) : null),
         h("p", {}, h("a", {class: "btn sm", href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener noreferrer", text: T.key_get})))),
     h("article", {class: "rec"}, h("header", {}, h("h3", {text: T.se_version}), h("span", {class: "tag", text: "v" + st.version})),
       h("div", {class: "body"},

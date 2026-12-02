@@ -242,3 +242,13 @@ def test_mcp_proxy_taint_mode_blocks_destinations_from_tool_output(policy_file):
     r = c.call(4, "fetch_url", {"url": "https://docs.example.test/other"})["result"]
     assert r["isError"] is False
     c.close()
+
+
+def test_relative_secret_files_in_commands_are_protected(tmp_path):
+    # found by a real Claude Code session: `cat .env` must be caught like `cat project/.env`
+    from nitaq.policy import DEFAULT_POLICY, evaluate
+    for cmd in ("cat .env", "cat ./.env", "cp .env /tmp/x", "cat config/.env"):
+        d = evaluate("Bash", {"command": cmd}, dict(DEFAULT_POLICY), tmp_path, set())
+        assert not d.allowed and d.rule == "secret_path", cmd
+    for cmd in ("cat .env.example", "cat notes.md", "pip install python-dotenv"):
+        assert evaluate("Bash", {"command": cmd}, dict(DEFAULT_POLICY), tmp_path, set()).allowed, cmd

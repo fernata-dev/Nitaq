@@ -243,3 +243,7 @@ details.cli summary{cursor:pointer;font:700 1rem var(--f-disp);padding:.5rem 0}
 .checks .ok .ck{color:var(--ink)}
 .checks .bad{color:var(--red-d)}
 .checks .warn .ck{color:var(--ink-3)}
+
+/* Pi page: one card per row so the commands and their notes stay on one line */
+.records.one{grid-template-columns:1fr}
+.records.one .cmds li{grid-template-columns:minmax(12rem,auto) 1fr auto}

@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "tools" / "parity"))
 import make_doc_fixtures as M  # noqa: E402
 
 NAMES = ("hidden.docx", "mail.eml", "page.html", "smuggle.txt")
-SKILLS = ROOT / "src" / "nitaq" / "agent" / "demo" / "skills"      # the two test skills of `nitaq agent`
+SKILLS = ROOT / "src" / "nitaq" / "demo_files" / "skills"      # the two test skills of `nitaq agent`
 
 
 def main() -> None:

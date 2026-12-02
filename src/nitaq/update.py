@@ -37,6 +37,18 @@ def version_tuple(v: str) -> tuple[int, ...]:
     return tuple(int(x) for x in nums[:3]) or (0,)
 
 
+def asset_for(kind: str, machine: str | None = None) -> str | None:
+    """The release file for this kind of install on this processor (Apple Silicon / Intel, x64 / ARM64)."""
+    import platform
+    m = (machine or platform.machine() or "").lower()
+    arm = m in ("arm64", "aarch64")
+    if kind == "macos":
+        return "Nitaq-macOS.dmg" if arm or not m else "Nitaq-macOS-Intel.dmg"
+    if kind in ("deb", "linux-portable") and arm:
+        return "Nitaq-Linux-arm64.deb" if kind == "deb" else "Nitaq-Linux-arm64.tar.gz"
+    return ASSET.get(kind)
+
+
 def install_kind() -> str:
     """How this copy of Nitaq was installed: pip, windows, macos, deb or linux-portable."""
     if not getattr(sys, "frozen", False):
@@ -54,7 +66,8 @@ def _get(url: str, timeout: float):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
-def check(current: str | None = None, kind: str | None = None, timeout: float = 8.0, fetch=None) -> dict:
+def check(current: str | None = None, kind: str | None = None, timeout: float = 8.0, fetch=None,
+          machine: str | None = None) -> dict:
     """{"current", "latest", "newer", "kind", "page", "download", "asset", "can_self_update", "how"}.
 
     Raises OSError (no network, GitHub down) or ValueError (unexpected answer)."""
@@ -70,7 +83,7 @@ def check(current: str | None = None, kind: str | None = None, timeout: float = 
     if not tag:
         raise ValueError("no release tag in GitHub's answer")
     assets = {a.get("name"): a for a in rel.get("assets") or [] if isinstance(a, dict)}
-    name = ASSET.get(kind)
+    name = asset_for(kind, machine)
     asset = assets.get(name) if name else None
     newer = version_tuple(tag) > version_tuple(current)
     return {"current": current, "latest": tag.lstrip("v"), "newer": newer, "kind": kind, "page": PAGE,

@@ -1,7 +1,7 @@
 name: pages
 # Publishes the website (site/) with the phone/desktop app at /app/ to GitHub Pages. Manual only: run it from the
 # Actions tab after enabling Settings -> Pages -> Source: GitHub Actions. It uploads static files;
-# the app itself never sends anything anywhere (see docs/LIMITATIONS.md section 11).
+# the app itself never sends anything anywhere.
 on:
   workflow_dispatch:
 permissions:

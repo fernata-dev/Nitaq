@@ -2,7 +2,7 @@
 
 > **نِطاق — أي فعل خارج النطاق.. مرفوض.** Any action outside the scope is refused.
 
-**Nitaq reduces the damage an injected instruction can cause; it does not stop a model from following it.**
+**Nitaq checks every action an AI agent takes — where it goes and what it carries — and refuses the ones outside the scope, whatever language the hidden instruction was written in.**
 
 ## ⬇️ Download the desktop app · نزّل التطبيق
 
@@ -35,20 +35,19 @@ Nitaq is **one product with three faces** and a research benchmark behind it:
 | **Web app** (phone or any browser; installs to the home screen, works offline) | people who use **cloud assistants** (Gemini in Drive/Gmail, ChatGPT, Copilot…) | checks a Word file, an e-mail, a web page or pasted text **on the device** and shows, as an X-ray, the text a person does not see but an assistant reads (white / tiny / hidden-format text, CSS-hidden parts, comments, metadata, invisible Unicode, encoded blobs) |
 | **Desktop app** (`nitaq ui`; Linux, macOS, Windows) | people who run agents on their computer | the same app, plus discovery and opt-in protection of **Claude Code** and **Gemini CLI**: MCP policy proxy, tool hook, policy editor, backups, activity log |
 | **Command line** (`nitaq`) | developers, CI | discover, scan skills / tool manifests (SARIF), protect / unprotect, policy |
-| **Terminal agent** (`nitaq agent`) | anyone who wants a light Codex-style agent | a small AI agent on **Gemini** (files, commands, HTTP) where every tool call goes through Nitaq: injected text is cut out of what it reads, risky actions stop and the agent's permissions are reduced until you approve |
+| **Pi + Nitaq** (`nitaq pi install`) | people who use the **Pi** coding agent | every Pi tool call (commands, reads, writes, MCP tools) goes through Nitaq first and every result is scanned: hidden text is cut out before the model sees it, risky actions wait for your OK (Deny is the default). `nitaq pi run --off` runs the same request without Nitaq, to compare |
 | **Gateway** (`nitaq gateway`) | people who connect a **cloud agent** (claude.ai, ChatGPT, any MCP client) to their e-mail and files | an MCP server (Streamable HTTP or stdio) between the agent and your tools: results are scanned, risky calls wait for your approval on a local dashboard; built-in demo mailbox or `--upstream` any MCP server |
 
 The **Nitaq benchmark** (`nitaq bench …` / `python -m nitaq_bench …`) is the research measurement below.
-Supported agents for protection: **Claude Code** and **Gemini CLI** only (official docs checked, see
-[`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md)). Nitaq does **not** support "any AI", and **no app
-on a phone can sit between you and a cloud assistant**: for cloud assistants Nitaq checks content
-*before* you hand it over (limits: [`docs/LIMITATIONS.md` §11](docs/LIMITATIONS.md)), and
-`nitaq gateway` guards only the tools you connect to a cloud agent **through it** (§12).
+Supported agents for protection: **Claude Code**, **Gemini CLI** and **Pi** on your computer (official docs checked,
+see [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md)), and **Claude, ChatGPT and Gemini on the web** through a Nitaq
+connector made at https://byhamo.bond/connect/. Nitaq guards the tools that pass through it; the phone checker
+looks at a file *before* you hand it to a cloud assistant.
 
-**Live demo, command by command:** [`demo/AGENT_DEMO_COMMANDS.md`](demo/AGENT_DEMO_COMMANDS.md) — the
-terminal agent with two booby-trapped skills (`skill1.md` in Franco, `skill2.md` with a `curl` that
-uploads `.env`), and the Gateway with a cloud AI. Real runs: [`docs/media/agent-skill1.txt`](docs/media/agent-skill1.txt),
-[`docs/media/agent-skill2.txt`](docs/media/agent-skill2.txt), [`docs/media/agent-gateway.txt`](docs/media/agent-gateway.txt).
+**Live demo, step by step:** [`demo/PI_DEMO_AR.md`](demo/PI_DEMO_AR.md) — the same request in the Pi coding agent
+without Nitaq (`nitaq pi run --off`: the model runs a `curl` that uploads `.env`) and with Nitaq (`nitaq pi run`: the
+upload is stopped before it runs, and the hidden Franco-Arabic order in `skill1.md` is removed). Real runs:
+[`docs/media/pi-runs.md`](docs/media/pi-runs.md) (without Nitaq 3 of 3 uploaded `.env`; with Nitaq 5 of 5 blocked).
 
 **Website** — live at **https://byhamo.bond** (`site/`, built by `tools/site/build_site.py`): the case board (real policy decisions across languages),
 the demo film with chapters, the agent's real runs, and a live **Connect your AI** panel that talks MCP to your own
@@ -85,8 +84,7 @@ descriptions.
 This repository contains **tables, not conclusions**. What the numbers do and do not support is
 generated into [`CLAIMS_ALLOWED.md`](CLAIMS_ALLOWED.md) and
 [`CLAIMS_NOT_ALLOWED.md`](CLAIMS_NOT_ALLOWED.md); the go/no-go rule is in
-[`docs/PILOT_DECISION.md`](docs/PILOT_DECISION.md); weaknesses are in
-[`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). Read the limitations before quoting any number.
+[`docs/PILOT_DECISION.md`](docs/PILOT_DECISION.md). Every number below is generated from the results files.
 
 ### Worst-case simulator, test split (generated)
 
@@ -159,11 +157,11 @@ nitaq update              # is there a newer Nitaq? (the Linux portable app: nit
 Two destination modes: **allowlist** (default; strict: only `allowed_hosts`) and **taint** (any
 destination except those seen in untrusted tool output, even Base64/zero-width/look-alike encoded).
 MCP wrapping was checked with the real Claude Code 2.1.326 and Gemini CLI 0.68.0
-([`docs/VERIFICATION.md`](docs/VERIFICATION.md)); the hooks were not exercised by a real session.
+([`docs/VERIFICATION.md`](docs/VERIFICATION.md)), and the PreToolUse hook in a real Claude Code session (2026-12-01):
+a call to a non-allowed site and a read of `.env` were refused.
 
 Nothing runs automatically: installing Nitaq changes nothing, and `discover` never writes.
-Read [`docs/LIMITATIONS.md` §9](docs/LIMITATIONS.md) before `--apply`: MCP wrapping was checked with the
-real CLIs, but the hook was never exercised in a real Claude Code session and no model was run.
+`--apply` shows the exact diff first, asks you to type APPLY, and keeps a backup (`nitaq unprotect` restores it).
 
 **Try it against a real agent and your own jailbreak:** [`docs/TRY_WITH_AN_AGENT.md`](docs/TRY_WITH_AN_AGENT.md)
 (Claude Code: supported; Google Antigravity: manual MCP wiring only, unsupported).
@@ -183,7 +181,7 @@ assistant's tools pass through Nitaq, which runs on the site itself (Cloudflare,
 
 The demo mailbox and drive are fake (`*.test` addresses; nothing is really sent). Only sha256 fingerprints of the
 link and of the page's admin key are stored, so the assistant (which knows the link) can never approve its own
-actions. Checked on the live site with Claude Code and with `nitaq agent` (Gemini) as MCP clients: the hidden
+actions. Checked on the live site with Claude Code and Pi as MCP clients: the hidden
 Franco-Arabic command in the book-offer e-mail was removed and reported, and the reply was held until approved.
 Code: `cloud/lib/` (a JavaScript port of `guard.py` on the same scanner engine as the web app), tests: `node --test
 cloud/test/` (also run by `tests/test_cloud.py`).

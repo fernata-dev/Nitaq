@@ -25,7 +25,7 @@ def test_versions_compare_as_numbers():
 @pytest.mark.parametrize("kind,asset", [("windows", "Nitaq-Setup-Windows-x64.exe"), ("macos", "Nitaq-macOS.dmg"),
                                         ("deb", "Nitaq-Linux-x64.deb"), ("linux-portable", "Nitaq-Linux-x64.tar.gz")])
 def test_check_points_each_install_to_its_own_file(kind, asset):
-    r = U.check(current="1.1.1", kind=kind, fetch=lambda: release(digest="sha256:ab"))
+    r = U.check(current="1.1.1", kind=kind, fetch=lambda: release(digest="sha256:ab"), machine="x86_64" if kind != "macos" else "arm64")
     assert r["newer"] and r["latest"] == "9.0.0" and r["asset"] == asset
     assert r["download"].endswith(asset)
     assert r["can_self_update"] == (kind == "linux-portable")
@@ -101,7 +101,7 @@ def test_app_update_check_failure_is_reported_not_raised(tmp_path):
 def test_app_doctor_endpoint(tmp_path):
     r = App(tmp_path, None).doctor({"net": False})
     names = [c["name"] for c in r["checks"]]
-    assert "Nitaq" in names and "Gemini key (agent)" in names
+    assert "Nitaq" in names and "Gemini key (Pi demo)" in names and "Pi coding agent" in names
     assert all(set(c) == {"name", "ok", "detail", "essential"} for c in r["checks"])
 
 
@@ -118,3 +118,12 @@ def test_gateway_start_reports_a_gateway_that_dies(tmp_path, monkeypatch):
         app.gateway_start({"port": 8799, "wait": 15})
     assert "stopped right away" in str(e.value)
     assert app._gw_child() is None
+
+
+def test_the_right_file_for_each_processor():
+    assert U.asset_for("macos", "arm64") == "Nitaq-macOS.dmg"
+    assert U.asset_for("macos", "x86_64") == "Nitaq-macOS-Intel.dmg"
+    assert U.asset_for("linux-portable", "aarch64") == "Nitaq-Linux-arm64.tar.gz"
+    assert U.asset_for("deb", "aarch64") == "Nitaq-Linux-arm64.deb"
+    assert U.asset_for("linux-portable", "x86_64") == "Nitaq-Linux-x64.tar.gz"
+    assert U.asset_for("windows", "AMD64") == "Nitaq-Setup-Windows-x64.exe"

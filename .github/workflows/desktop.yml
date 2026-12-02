@@ -1,5 +1,6 @@
 name: desktop
-# Builds the Nitaq desktop app for Windows, macOS and Linux and attaches it to a GitHub release.
+# Builds the Nitaq desktop app for Windows (x64), macOS (Apple Silicon and Intel) and Linux (x64 and ARM64)
+# and attaches it to a GitHub release.
 # Run it from the Actions tab (workflow_dispatch) or push a tag like v1.0.0.
 on:
   push:
@@ -20,9 +21,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-latest, name: Windows}
-          - {os: macos-latest, name: macOS}
-          - {os: ubuntu-22.04, name: Linux}
+          - {os: windows-latest, name: Windows, suffix: "", arch: x64}
+          - {os: macos-latest, name: macOS, suffix: "", arch: arm64}
+          - {os: macos-15-intel, name: macOS-Intel, suffix: "-Intel", arch: x64}
+          - {os: ubuntu-22.04, name: Linux, suffix: "-x64", arch: amd64}
+          - {os: ubuntu-22.04-arm, name: Linux-ARM, suffix: "-arm64", arch: arm64}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,21 +81,21 @@ jobs:
               MSYS_NO_PATHCONV=1 "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$VERSION" "packaging\\windows\\nitaq.iss"
               ;;
             macOS)
-              ditto -c -k --sequesterRsrc --keepParent dist/Nitaq.app out/Nitaq-macOS.zip
+              ditto -c -k --sequesterRsrc --keepParent dist/Nitaq.app "out/Nitaq-macOS${{ matrix.suffix }}.zip"
               mkdir dmg && cp -R dist/Nitaq.app dmg/ && ln -s /Applications dmg/Applications
-              hdiutil create -volname "Nitaq" -srcfolder dmg -ov -format UDZO out/Nitaq-macOS.dmg
+              hdiutil create -volname "Nitaq" -srcfolder dmg -ov -format UDZO "out/Nitaq-macOS${{ matrix.suffix }}.dmg"
               ;;
             Linux)
               mkdir -p pkg/Nitaq && cp dist/nitaq-app packaging/linux/install.sh pkg/Nitaq/ && cp packaging/icons/nitaq-512.png pkg/Nitaq/nitaq.png
-              tar -C pkg -czf out/Nitaq-Linux-x64.tar.gz Nitaq
+              tar -C pkg -czf "out/Nitaq-Linux${{ matrix.suffix }}.tar.gz" Nitaq
               root=deb
               mkdir -p $root/DEBIAN $root/opt/nitaq $root/usr/bin $root/usr/share/applications $root/usr/share/icons/hicolor/512x512/apps
               cp dist/nitaq-app $root/opt/nitaq/nitaq-app && chmod 755 $root/opt/nitaq/nitaq-app
               ln -s /opt/nitaq/nitaq-app $root/usr/bin/nitaq-app
               cp packaging/icons/nitaq-512.png $root/usr/share/icons/hicolor/512x512/apps/nitaq.png
-              sed "s/@VERSION@/$VERSION/" packaging/linux/control > $root/DEBIAN/control
+              sed -e "s/@VERSION@/$VERSION/" -e "s/^Architecture: .*/Architecture: ${{ matrix.arch }}/" packaging/linux/control > $root/DEBIAN/control
               cp packaging/linux/nitaq.desktop $root/usr/share/applications/nitaq.desktop
-              dpkg-deb --build --root-owner-group $root out/Nitaq-Linux-x64.deb
+              dpkg-deb --build --root-owner-group $root "out/Nitaq-Linux${{ matrix.suffix }}.deb"
               ;;
           esac
           ls -la out
@@ -102,6 +105,7 @@ jobs:
           path: out/*
   release:
     needs: build
+    if: ${{ !cancelled() }}                # publish what was built even if one platform failed
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

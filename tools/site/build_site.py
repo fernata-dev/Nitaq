@@ -27,7 +27,7 @@ from nitaq.policy import DEFAULT_POLICY, evaluate, hosts_from_content  # noqa: E
 from nitaq_bench.defenses.d2_scanner import D2Scanner  # noqa: E402
 
 SITE = ROOT / "site"
-SKILLS = ROOT / "src" / "nitaq" / "agent" / "demo" / "skills"
+SKILLS = ROOT / "src" / "nitaq" / "demo_files" / "skills"
 FILM = ROOT / "demo" / "Nitaq_Full_Demo.mp4"          # the real demo video (no sound), served at assets/film/
 
 # Cloudflare Pages response headers for the assembled folder (the same CSP as the pages, plus caching).
@@ -80,7 +80,7 @@ def ledger_lines(data: dict) -> list[str]:
 
 
 def transcript(name: str, reply_lines: int = 2) -> str:
-    """A real `nitaq agent` run (docs/media/agent-*.txt), shortened: every step up to the model's reply."""
+    """A real Pi run with or without Nitaq (docs/media/pi-*.txt), shortened: every step up to the model's reply."""
     lines = [ln.rstrip() for ln in (ROOT / "docs" / "media" / name).read_text(encoding="utf-8").splitlines()]
     out, replied = [], 0
     for ln in lines:
@@ -157,11 +157,12 @@ def render(lang: str, data: dict) -> str:
         "og_path": "" if lang == "ar" else "en/", "connect_q": "" if lang == "ar" else "?lang=en",
         "pipx": html.escape(C.PIPX), "pipx_short": html.escape(C.PIPX), "repo": C.REPO,
         "src_owasp": C.SOURCES["owasp"], "src_willison": C.SOURCES["willison"],
-        "doc_limits": f"{C.DOC}/docs/LIMITATIONS.md", "doc_install": f"{C.DOC}/docs/INSTALL.md",
+        "doc_install": f"{C.DOC}/docs/INSTALL.md",
         "doc_integrations": f"{C.DOC}/docs/INTEGRATIONS.md", "doc_ai": f"{C.DOC}/docs/AI_PROVENANCE.md",
         "doc_readme": f"{C.DOC}/README.md", "os_tabs": tabs, "os_panels": panels, "ledger_static": ledger,
         "rel_url": f"{C.REPO}/releases/latest/download/", "rel_page": f"{C.REPO}/releases/latest",
-        "ag_t1": transcript("agent-skill1.txt"), "ag_t2": transcript("agent-skill2.txt"),
+        "pi_t1": transcript("pi-skill1.txt", 3), "pi_t_after": transcript("pi-skill2.txt", 2),
+        "pi_t_before": transcript("pi-skill2-before.txt", 2),
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], tpl)
     assert "{{" not in out, "unresolved placeholder"

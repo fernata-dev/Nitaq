@@ -8,7 +8,7 @@ from pathlib import Path
 
 from nitaq import __version__
 
-COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "agent", "gateway", "doctor", "update", "report")
+COMMANDS = ("discover", "agents", "scan", "protect", "unprotect", "policy", "mcp-proxy", "hook", "bench", "demo", "ui", "app", "shortcut", "gateway", "doctor", "update", "report", "pi")
 
 
 def _home(a) -> Path:
@@ -167,6 +167,20 @@ def cmd_update(a) -> int:
     return main(yes=a.yes)
 
 
+def cmd_pi(a) -> int:
+    from nitaq import pi as P
+    home = Path(a.home).expanduser() if a.home else Path.home()
+    if a.action == "install":
+        return P.install(home, a.dry_run)
+    if a.action == "uninstall":
+        return P.uninstall(home)
+    if a.action == "serve":
+        return P.serve(Path(a.home).expanduser() if a.home else None)
+    if a.action == "run":
+        return P.run(home, a.pi_args)
+    return P.status(home)
+
+
 def cmd_report(a) -> int:
     from nitaq.report import main
     return main(_home(a), a.lang, a.out, not a.no_open)
@@ -185,11 +199,6 @@ def cmd_shortcut(a) -> int:
 def cmd_demo(a) -> int:
     from nitaq_bench.cli import main as bench_main
     return bench_main(["demo", "--port", str(a.port)])
-
-
-def cmd_agent(a) -> int:
-    from nitaq.agent.app import main
-    return main(a)
 
 
 def cmd_gateway(a) -> int:
@@ -273,6 +282,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--yes", action="store_true", help="Linux portable app: download, verify (sha256) and replace the app")
     s.set_defaults(fn=cmd_update)
 
+    s = sub.add_parser("pi", help="put Nitaq in front of the Pi coding agent's tools (install / uninstall / status)")
+    s.add_argument("action", choices=("install", "uninstall", "status", "serve", "run"), nargs="?", default="status")
+    s.add_argument("pi_args", nargs=argparse.REMAINDER, help="options passed to pi (with `run`)")
+    s.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
+    s.add_argument("--home", help=argparse.SUPPRESS)
+    s.set_defaults(fn=cmd_pi)
+
     s = sub.add_parser("report", help="save one HTML page about this computer's AI agents (to read, print or share)")
     s.add_argument("--home", help=argparse.SUPPRESS)
     s.add_argument("--lang", choices=("ar", "en"), default="ar")
@@ -289,18 +305,6 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--home"); s.add_argument("--remove", action="store_true"); s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_shortcut)
 
-    s = sub.add_parser("agent", help="light AI agent for the terminal (Gemini), guarded by Nitaq")
-    s.add_argument("-p", "--prompt", help="run one request and exit")
-    s.add_argument("--workspace", help="folder the agent works in (default: current folder)")
-    s.add_argument("--model", help="Gemini model (default: gemini-3.5-flash-lite, with fallbacks)")
-    s.add_argument("--lang", choices=("ar", "en"), default="ar")
-    s.add_argument("--allow", action="append", help="extra allowed host (repeatable)")
-    s.add_argument("--no-guard", action="store_true", help="unprotected comparison mode (network only simulated)")
-    s.add_argument("--init", metavar="DIR", help="create the demo workspace (two test skills, fake data) and exit")
-    s.add_argument("--set-key", action="store_true", help="save your Gemini API key (asked without echo)")
-    s.add_argument("--mcp", action="append", metavar="URL", help="also use the tools of an MCP server (e.g. nitaq gateway)")
-    s.add_argument("--demo", choices=("1", "2", "3"), help="start with a prepared demo request (1: skill1, 2: skill2, 3: e-mail via --mcp)")
-    s.set_defaults(fn=cmd_agent)
 
     s = sub.add_parser("gateway", help="MCP server that guards AI agents (local or cloud) and your tools")
     s.add_argument("action", nargs="?", choices=("serve", "config", "status", "approve", "deny", "restore",
@@ -314,6 +318,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--home", help=argparse.SUPPRESS)
     s.add_argument("--allow-origin", action="append", metavar="URL",
                    help="let this website call the MCP URL from the browser (e.g. the Nitaq site's connect panel)")
+    s.add_argument("--upstream-url", metavar="URL", help="guard a remote MCP server (Streamable HTTP, https://.../mcp)")
     s.add_argument("--upstream", nargs=argparse.REMAINDER, help="-- CMD ARGS: guard another MCP stdio server")
     s.set_defaults(fn=cmd_gateway)
 

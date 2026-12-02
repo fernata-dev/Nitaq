@@ -1,4 +1,4 @@
-"""Tiny MCP client over Streamable HTTP (JSON or SSE replies), so `nitaq agent --mcp URL` can use remote tools."""
+"""Tiny MCP client over Streamable HTTP (JSON or SSE replies), used by the Gateway for remote MCP servers and by tests."""
 from __future__ import annotations
 
 import json
@@ -37,7 +37,7 @@ class McpClient:
         self.session = None
         self.n = 0
         self.info = self.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
-                                                "clientInfo": {"name": "nitaq-agent", "version": "1"}})
+                                                "clientInfo": {"name": "nitaq", "version": "1"}})
         self.notify("notifications/initialized")
         self.tools = self.request("tools/list", {}).get("tools", [])
 
@@ -45,7 +45,7 @@ class McpClient:
         from nitaq import __version__
         headers = {"content-type": "application/json", "accept": "application/json, text/event-stream",
                    "mcp-protocol-version": "2025-06-18",
-                   "user-agent": f"nitaq-agent/{__version__}"}     # some hosts refuse Python's default user agent
+                   "user-agent": f"nitaq/{__version__}"}     # some hosts refuse Python's default user agent
         if self.session:
             headers["mcp-session-id"] = self.session
         req = urllib.request.Request(self.url, data=json.dumps(msg).encode("utf-8"), method="POST", headers=headers)

@@ -114,6 +114,26 @@ class Upstream:
             pass
 
 
+class HttpUpstream:
+    """A remote MCP server (Streamable HTTP) behind the gateway: the same guarding as a local stdio upstream."""
+
+    def __init__(self, url: str, timeout: float = 60) -> None:
+        from nitaq.mcp_client import McpClient
+        url = str(url).strip()
+        if not (url.startswith("https://") or url.startswith(("http://127.0.0.1", "http://localhost"))):
+            raise ValueError("the upstream MCP URL must start with https:// (or be a local http:// address)")
+        self.url = url
+        self.lock = threading.Lock()
+        self.client = McpClient(url, timeout)
+
+    def request(self, method: str, params: dict, timeout: float = 60) -> dict:
+        with self.lock:
+            return self.client.request(method, params)
+
+    def close(self) -> None:
+        pass
+
+
 # ----------------------------------------------------------------------------- the gateway
 class Gateway:
     def __init__(self, home: Path | None = None, upstream: Upstream | None = None) -> None:

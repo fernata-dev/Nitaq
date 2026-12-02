@@ -32,7 +32,7 @@
 ══ 0) اقرا الأول (متخمّنش أي معلومة) ═══════════════════════════════════════════════════
 - demo/motion/styleframes/SF-01.jpg … SF-06.jpg  ← الشكل المطلوب. افتحهم وبص عليهم كويس.
 - demo/motion/styleframes.html  ← المقاسات والألوان بالبكسل.
-- README.md و CLAIMS_ALLOWED.md و CLAIMS_NOT_ALLOWED.md و docs/LIMITATIONS.md  ← اللي مسموح نقوله.
+- README.md و CLAIMS_ALLOWED.md و CLAIMS_NOT_ALLOWED.md  ← اللي مسموح نقوله.
 - demo/SCRIPT.md  ← نص فيديو العرض الحقيقي (المرجع للأرقام والمعنى).
 
 ══ 1) الأدوات ═══════════════════════════════════════════════════════════════════════════

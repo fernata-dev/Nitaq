@@ -104,7 +104,6 @@ def main() -> int:
     step(7, "فين الأرقام والحدود", "Where the numbers and the limits are")
     print("   results/sim_test.json, report/index.html  (python -m nitaq_bench report)")
     print("   CLAIMS_ALLOWED.md / CLAIMS_NOT_ALLOWED.md  (the only claims the numbers support)")
-    print("   docs/LIMITATIONS.md                        (read before quoting anything)")
     print("   nitaq ui                                  (the app)   |   site/  (the website)")
     print("\n   Nitaq reduces the damage an injected instruction can cause; it does not stop a model from following it.")
     return 0

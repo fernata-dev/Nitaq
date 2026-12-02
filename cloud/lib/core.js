@@ -7,7 +7,7 @@ import {ALLOW, ASK, BLOCK, Verdict, checkCommand, checkHttp, checkMail, hostsIn,
 import * as D from "./demo.js";
 import SCANS from "./demo_scans.js";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
 export const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 export const DEFAULT_SETTINGS = {backend: "demo", mode: "taint", allowed_hosts: [], trusted_domains: [...D.TRUSTED_DOMAINS],
                                  hold_sends: true, upstream_url: ""};

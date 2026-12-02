@@ -55,7 +55,10 @@ def test_pages_have_strict_csp_no_inline_code_and_resolved_text():
             assert 'rel="noopener noreferrer"' in m.group(0), m.group(0)
         for m in re.finditer(r"<img [^>]*>", html):
             assert re.search(r'alt="[^"]*"', m.group(0)), m.group(0)
-        assert "Nitaq reduces the damage" in html or "نِطاق بيقلّل الضرر" in html
+        low = html.lower()                                 # no claim beyond what Nitaq does (CLAIMS_NOT_ALLOWED.md)
+        for claim in ("prevents all", "prevents every jailbreak", "prevents prompt injection", "100% protection",
+                      "first ever", "unbreakable", "بيمنع كل الهجمات", "حماية ١٠٠٪", "حماية 100%", "أول مرة في العالم"):
+            assert claim not in low, claim
 
 
 def test_both_languages_define_the_same_text():
@@ -64,8 +67,8 @@ def test_both_languages_define_the_same_text():
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
     used = set(re.findall(r"\{\{(\w+)\}\}", tpl))
     computed = {"lang", "dir", "alt_lang", "root", "brand", "pipx", "pipx_short", "repo", "src_owasp", "src_willison",
-                "doc_limits", "doc_install", "doc_integrations", "doc_ai", "doc_readme", "os_tabs", "os_panels", "ledger_static",
-                "ag_t1", "ag_t2", "rel_url", "rel_page", "og_path", "connect_q"}
+                "doc_install", "doc_integrations", "doc_ai", "doc_readme", "os_tabs", "os_panels", "ledger_static",
+                "pi_t1", "pi_t_after", "pi_t_before", "rel_url", "rel_page", "og_path", "connect_q"}
     assert used - computed <= set(C.T["en"]), sorted(used - computed - set(C.T["en"]))
 
 

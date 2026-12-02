@@ -213,9 +213,11 @@ def secret_hits(args, patterns: list[str], home: Path) -> list[str]:
             cand = str(home) + t[1:] if t.startswith("~") else t
             cand = cand.replace("\\", "/")
             norm = os.path.normpath(cand).replace("\\", "/") if "/" in cand else cand
+            base = norm.rsplit("/", 1)[-1]
             for p in pats:
                 pn = p.replace("\\", "/")
-                if fnmatch.fnmatch(norm, pn) or fnmatch.fnmatch(cand, pn):
+                if (fnmatch.fnmatch(norm, pn) or fnmatch.fnmatch(cand, pn)
+                        or (pn.startswith("*/") and fnmatch.fnmatch(base, pn[2:]))):   # `cat .env`, `./.env`
                     hits.append(t)
                     break
     return sorted(set(hits))

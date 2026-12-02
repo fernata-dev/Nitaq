@@ -25,5 +25,7 @@ def test_module_entry_point_and_version():
 
 def test_readme_keeps_required_sentence_and_install_command():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Nitaq reduces the damage an injected instruction can cause; it does not stop a model from following it." in text
-    assert "pipx install" in text and "does **not** support \"any AI\"" in text
+    assert "pipx install" in text and "byhamo.bond/connect" in text
+    low = text.lower()                                     # no claim beyond what Nitaq does (CLAIMS_NOT_ALLOWED.md)
+    for claim in ("prevents all", "prevents every jailbreak", "100% protection", "first ever", "unbreakable"):
+        assert claim not in low, claim

@@ -53,11 +53,16 @@ def checks(home: Path, net: bool) -> list[tuple[str, bool, str, bool]]:
                            f"{platform.machine()}{' · packaged app' if getattr(sys, 'frozen', False) else ''}", True)]
     certs = use_bundled_certificates()
     out.append(("root certificates", True, "bundled (certifi)" if certs else "system", False))
-    from nitaq.agent.gemini import find_key
+    from nitaq.keys import find_key
     key = find_key(home / "nitaq-demo")
-    out.append(("Gemini key (agent)", bool(key), "saved" if key else "missing: Settings in the app, or nitaq agent --set-key", False))
+    out.append(("Gemini key (Pi demo)", bool(key), "saved" if key else "not set: Settings in the app (only needed for the Pi demo)", False))
     demo = home / "nitaq-demo"
-    out.append(("agent demo folder", demo.is_dir(), "~/nitaq-demo" if demo.is_dir() else "not created yet (the app makes it)", False))
+    out.append(("demo folder", demo.is_dir(), "~/nitaq-demo" if demo.is_dir() else "not created yet (the app makes it)", False))
+    from nitaq import pi as P
+    pi_ext = (P.ext_dir(home) / "index.js").is_file()
+    pi_exe = shutil.which("pi")
+    out.append(("Pi coding agent", bool(pi_exe), ("Nitaq installed in Pi" if pi_ext else "found; Nitaq not installed yet")
+                if pi_exe else "not installed", False))
     from nitaq.ui.server import _app_browser
     br = _app_browser()
     out.append(("app-window browser", bool(br), Path(br).name if br else "none: the default browser is used", False))
@@ -87,7 +92,7 @@ def checks(home: Path, net: bool) -> list[tuple[str, bool, str, bool]]:
 
 
 def main(home: Path, net: bool = False, color=None) -> int:
-    from nitaq.agent.ui import c, init_color
+    from nitaq.colors import c, init_color
     init_color(color)
     bad = False
     print(c("نِطاق · Nitaq doctor", "bold"))

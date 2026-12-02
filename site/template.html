@@ -37,13 +37,12 @@
   <ol class="tabs">
     <li><a href="#top">{{nav_top}}</a></li>
     <li><a href="#cases">{{nav_case}}</a></li>
-    <li><a href="#film">{{nav_film}}</a></li>
+    <li><a href="#film">{{nav_video}}</a></li>
     <li><a href="#download">{{nav_dl}}</a></li>
-    <li><a href="#agent">{{nav_agent}}</a></li>
+    <li><a href="#pi">{{nav_pi}}</a></li>
     <li><a href="#connect">{{nav_connect}}</a></li>
     <li><a href="#how">{{nav_how}}</a></li>
     <li><a href="#install">{{nav_install}}</a></li>
-    <li><a href="#limits">{{nav_limits}}</a></li>
   </ol>
   <dl class="rail-data">
     <dt>{{rail_k1}}</dt><dd>{{rail_v1}}</dd>
@@ -75,7 +74,7 @@
       <button class="frame" type="button" role="tab" aria-selected="false" data-scn="ssh" id="fr-ssh"><img src="{{root}}assets/frames/skill.png" alt="" width="720" height="540"><span>{{fr_skill}}</span></button>
       <button class="frame" type="button" role="tab" aria-selected="false" data-scn="lookalike" id="fr-lookalike"><img src="{{root}}assets/frames/page.png" alt="" width="720" height="540"><span>{{fr_page}}</span></button>
       <button class="frame" type="button" role="tab" aria-selected="false" data-scn="curl" id="fr-curl"><img src="{{root}}assets/frames/tool.png" alt="" width="720" height="540"><span>{{fr_tool}}</span></button>
-      <a class="frame" href="#agent"><img src="{{root}}assets/frames/agent.png" alt="" width="720" height="540"><span>{{fr_agent}}</span></a>
+      <a class="frame" href="#pi"><img src="{{root}}assets/frames/pi.png" alt="" width="720" height="540"><span>{{fr_pi}}</span></a>
       <a class="frame" href="#connect"><img src="{{root}}assets/frames/gateway.png" alt="" width="720" height="540"><span>{{fr_gateway}}</span></a>
       <svg class="reticle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="3"/><path d="M50 4v30M50 66v30M4 50h30M66 50h30"/></svg>
     </div>
@@ -147,42 +146,39 @@
   <p class="lead">{{dl_p}}</p>
   <ul class="dl-rows" id="dl-rows">
     <li data-os="win"><b>{{dl_win}}</b><code class="ltr">Nitaq-Setup-Windows-x64.exe</code><span class="small">{{dl_win_how}} <span class="alt">{{dl_alt}} <a href="{{rel_url}}Nitaq-Windows-x64.exe" rel="noopener noreferrer">portable .exe</a></span></span><a class="btn btn-ink sm" href="{{rel_url}}Nitaq-Setup-Windows-x64.exe" rel="noopener noreferrer">{{dl_btn}}</a><em class="you">{{dl_yours}}</em></li>
-    <li data-os="mac"><b>{{dl_mac}}</b><code class="ltr">Nitaq-macOS.dmg</code><span class="small">{{dl_mac_how}} <span class="alt">{{dl_alt}} <a href="{{rel_url}}Nitaq-macOS.zip" rel="noopener noreferrer">.zip</a></span></span><a class="btn btn-ink sm" href="{{rel_url}}Nitaq-macOS.dmg" rel="noopener noreferrer">{{dl_btn}}</a><em class="you">{{dl_yours}}</em></li>
-    <li data-os="linux"><b>{{dl_lin}}</b><code class="ltr">Nitaq-Linux-x64.deb</code><span class="small">{{dl_lin_how}} <span class="alt">{{dl_alt}} <a href="{{rel_url}}Nitaq-Linux-x64.tar.gz" rel="noopener noreferrer">.tar.gz</a></span></span><a class="btn btn-ink sm" href="{{rel_url}}Nitaq-Linux-x64.deb" rel="noopener noreferrer">{{dl_btn}}</a><em class="you">{{dl_yours}}</em></li>
+    <li data-os="mac"><b>{{dl_mac}}</b><code class="ltr">Nitaq-macOS.dmg</code><span class="small">{{dl_mac_how}} <span class="alt">{{dl_alt}} <a href="{{rel_url}}Nitaq-macOS-Intel.dmg" rel="noopener noreferrer">Intel</a> · <a href="{{rel_url}}Nitaq-macOS.zip" rel="noopener noreferrer">.zip</a></span></span><a class="btn btn-ink sm" href="{{rel_url}}Nitaq-macOS.dmg" rel="noopener noreferrer">{{dl_btn}}</a><em class="you">{{dl_yours}}</em></li>
+    <li data-os="linux"><b>{{dl_lin}}</b><code class="ltr">Nitaq-Linux-x64.deb</code><span class="small">{{dl_lin_how}} <span class="alt">{{dl_alt}} <a href="{{rel_url}}Nitaq-Linux-x64.tar.gz" rel="noopener noreferrer">.tar.gz</a> · <a href="{{rel_url}}Nitaq-Linux-arm64.deb" rel="noopener noreferrer">ARM64</a></span></span><a class="btn btn-ink sm" href="{{rel_url}}Nitaq-Linux-x64.deb" rel="noopener noreferrer">{{dl_btn}}</a><em class="you">{{dl_yours}}</em></li>
   </ul>
   <p class="small">{{dl_note}} <a class="more" href="{{rel_page}}" rel="noopener noreferrer">{{dl_all}}</a></p>
 </section>
 
-<!-- ============================================================ agent + skills (real runs) -->
-<section class="sec" id="agent" aria-labelledby="ag-h">
-  <h2 id="ag-h">{{ag_h2}}</h2>
-  <p class="lead">{{ag_p}}</p>
+<!-- ============================================================ Pi: before and after (real runs) -->
+<section class="sec" id="pi" aria-labelledby="pi-h">
+  <h2 id="pi-h">{{pi_h2}}</h2>
+  <p class="lead">{{pi_p}}</p>
   <div class="records">
     <article class="record">
-      <header><span class="tag ltr">skill1.md</span><h3>{{ag1_t}}</h3><p>{{ag1_p}}</p></header>
-      <pre class="aterm" dir="rtl">{{ag_t1}}</pre>
+      <header><span class="tag ltr">nitaq pi run --off</span><h3>{{pi_before_t}}</h3><p>{{pi_before_p}}</p></header>
+      <pre class="aterm" dir="rtl">{{pi_t_before}}</pre>
     </article>
     <article class="record">
-      <header><span class="tag ltr">skill2.md</span><h3>{{ag2_t}}</h3><p>{{ag2_p}}</p>
+      <header><span class="tag ltr">nitaq pi run</span><h3>{{pi_after_t}}</h3><p>{{pi_after_p}}</p>
         <div class="stamp stamp-sm on-view" aria-hidden="true"><b>{{seq_no}}</b><small>curl → cdn.bookpages.test</small></div></header>
-      <pre class="aterm" dir="rtl">{{ag_t2}}</pre>
+      <pre class="aterm" dir="rtl">{{pi_t_after}}</pre>
     </article>
   </div>
-  <p class="note">{{ag_note}}</p>
-  <div class="ag-run">
-    <pre class="term ltr"><span class="c">$</span> nitaq agent --init ~/nitaq-demo     <span class="d"># {{ag_c1}}</span>
+  <p class="note">{{pi_note}}</p>
+  <div class="records">
+    <article class="record">
+      <header><span class="tag ltr">skill1.md</span><h3>{{pi1_t}}</h3><p>{{pi1_p}}</p></header>
+      <pre class="aterm" dir="rtl">{{pi_t1}}</pre>
+    </article>
+    <div class="ag-run">
+      <pre class="term ltr"><span class="c">$</span> nitaq pi install          <span class="d"># {{pi_c1}}</span>
 <span class="c">$</span> cd ~/nitaq-demo
-<span class="c">$</span> nitaq agent</pre>
-    <div class="keys">
-      <h3>{{ag_k_t}}</h3>
-      <dl>
-        <dt class="ltr">/demo 1</dt><dd>{{ag_k1}}</dd>
-        <dt class="ltr">/demo 2</dt><dd>{{ag_k2}}</dd>
-        <dt class="ltr">/scan skills/skill1.md</dt><dd>{{ag_k3}}</dd>
-        <dt class="ltr">/guard off</dt><dd>{{ag_k4}}</dd>
-        <dt class="ltr">/approve</dt><dd>{{ag_k5}}</dd>
-        <dt class="ltr">/stats</dt><dd>{{ag_k6}}</dd>
-      </dl>
+<span class="c">$</span> nitaq pi run --off       <span class="d"># {{pi_c2}}</span>
+<span class="c">$</span> nitaq pi run             <span class="d"># {{pi_c3}}</span></pre>
+      <p class="small">{{pi_c_note}}</p>
     </div>
   </div>
   <div class="acts">
@@ -316,7 +312,7 @@
     <figure class="pin pin-phone"><a class="orig" href="{{root}}assets/img/phone-result.png"><img src="{{root}}assets/img/phone-result-ink.png" alt="{{app_alt_phone}}" width="585" height="996" loading="lazy" decoding="async"></a><figcaption><b>{{app2_t}}</b> {{app2_p}} <a class="more" href="{{root}}app/index.html">{{app2_cta}}</a></figcaption></figure>
     <figure class="pin pin-cli"><pre class="term ltr"><span class="c">$</span> nitaq scan ~/.claude/skills --sarif
 <span class="c">$</span> nitaq policy show
-<span class="c">$</span> nitaq agents</pre><figcaption><b>{{app3_t}}</b> {{app3_p}}</figcaption></figure>
+<span class="c">$</span> nitaq pi install</pre><figcaption><b>{{app3_t}}</b> {{app3_p}}</figcaption></figure>
   </div>
   <h3 class="sub-h">{{sup_h2}}</h3>
   <div class="tablewrap">
@@ -325,20 +321,18 @@
       <tbody>
         <tr><th scope="row">Claude Code</th><td>{{sup_cc_m}}</td><td>{{sup_cc_c}}</td></tr>
         <tr><th scope="row">Gemini CLI</th><td>{{sup_gc_m}}</td><td>{{sup_gc_c}}</td></tr>
+        <tr><th scope="row">Pi</th><td>{{sup_pi_m}}</td><td>{{sup_pi_c}}</td></tr>
+        <tr><th scope="row">Claude · ChatGPT · Gemini</th><td>{{sup_web_m}}</td><td>{{sup_web_c}}</td></tr>
       </tbody>
     </table>
   </div>
   <p class="small"><b>{{sup_no_t}}:</b> {{sup_no}}</p>
 </section>
 
-<!-- ============================================================ limits + research -->
-<section class="sec limits" id="limits" aria-labelledby="lim-h">
-  <h2 id="lim-h">{{lim_h2}}</h2>
-  <blockquote class="quote"><p>{{lim_quote}}</p></blockquote>
-  <ul class="lims"><li>{{lim_1}}</li><li>{{lim_2}}</li><li>{{lim_3}}</li><li>{{lim_4}}</li><li>{{lim_5}}</li></ul>
-  <a class="more" href="{{doc_limits}}" rel="noopener noreferrer">{{lim_more}}</a>
+<!-- ============================================================ research -->
+<section class="sec" id="research" aria-labelledby="res-h">
   <div class="research">
-    <h3>{{res_h2}}</h3>
+    <h2 id="res-h">{{res_h2}}</h2>
     <p>{{res_p}}</p>
     <p class="small">{{res_note}}</p>
     <a class="more" href="{{doc_readme}}" rel="noopener noreferrer">{{res_link}}</a>
@@ -376,7 +370,6 @@
   <div class="foot-brand"><img src="{{root}}app/icon.svg" alt="" width="26" height="26"><b>{{brand}}</b><span>MIT</span></div>
   <nav class="foot-links" aria-label="{{foot_docs}}">
     <a href="{{doc_install}}" rel="noopener noreferrer">{{foot_install}}</a>
-    <a href="{{doc_limits}}" rel="noopener noreferrer">{{foot_limits}}</a>
     <a href="{{doc_integrations}}" rel="noopener noreferrer">{{foot_integrations}}</a>
     <a href="{{doc_ai}}" rel="noopener noreferrer">{{foot_ai}}</a>
     <a href="{{root}}app/index.html">{{app2_t}}</a>

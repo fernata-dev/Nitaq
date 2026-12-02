@@ -42,30 +42,41 @@ def _log(home: Path, msg: str) -> None:
 
 
 def run(home: Path | None = None, native: bool = True) -> int:
-    from nitaq.ui.server import App, make_server, open_window
+    from nitaq.ui import server as S
     home = Path(home or Path.home())
-    app = App(home, None)
-    srv = make_server(app, 0)
+    app = S.App(home, None)
+    srv = S.make_server(app, 0)
     url = f"http://127.0.0.1:{srv.server_address[1]}/console/#token={app.token}"
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     app.prefetch()
     try:
         if native and not os.environ.get("NITAQ_NO_NATIVE") and _native_window(url, home):
             return 0
-        how = open_window(url)
+        try:
+            how = S.open_window(url, home)
+        except TypeError:                                  # a replacement open_window(url) (tests)
+            how = S.open_window(url)
+        proc = getattr(S, "LAST_WINDOW", None) if how == "app window" else None
         _log(home, f"opened in {how}")
         print(f"Nitaq is open ({how}). Close its window to stop.", flush=True)
+        print(f"If you do not see the window, open this link in your browser: {url}", flush=True)
+        started = time.time()
         try:
             while True:
                 time.sleep(POLL)
+                if proc is not None and proc.poll() is not None and time.time() - started > 8:
+                    break                                  # its own browser process ended: the window was closed
                 if app.last_ping and time.time() - app.last_ping > CLOSE_AFTER:
                     break
         except KeyboardInterrupt:
             pass
         return 0
     finally:
-        app.shutdown_children()                            # the Gateway this app started stops with it
-        srv.shutdown()
+        try:
+            app.shutdown_children()                        # the Gateway this app started stops with it
+            srv.shutdown()
+        except KeyboardInterrupt:
+            pass
 
 
 def _native_window(url: str, home: Path) -> bool:
@@ -92,10 +103,13 @@ def main(argv: list[str] | None = None) -> int:
     from nitaq.doctor import use_bundled_certificates
     use_bundled_certificates()                             # HTTPS (Gemini) from the packaged app on every OS
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv:                                               # the packaged app doubles as the `nitaq` command
-        from nitaq.cli import main as cli_main
-        return cli_main(argv)
-    return run()
+    try:
+        if argv:                                           # the packaged app doubles as the `nitaq` command
+            from nitaq.cli import main as cli_main
+            return cli_main(argv)
+        return run()
+    except KeyboardInterrupt:                              # Ctrl+C in a terminal: stop quietly, no traceback
+        return 130
 
 
 if __name__ == "__main__":

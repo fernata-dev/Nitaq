@@ -36,6 +36,17 @@ ONLY if its exact sha256 is recorded there, and every results file and the repor
 
 ## History
 
+- **1.3.0 — Pi before/after, the app opens on every Linux desktop, a stronger guard.**
+  `nitaq pi install` puts Nitaq in front of the Pi coding agent: every command, read, write and MCP tool call is
+  checked first and every result is scanned (hidden text removed, permissions reduced); the approval dialog has
+  "Deny" selected. `nitaq pi run` / `nitaq pi run --off` run the same request with and without Nitaq (real runs with
+  gemini-3.1-flash-lite: without Nitaq 3 of 3 uploaded `.env`, with Nitaq 5 of 5 blocked; `docs/media/pi-runs.md`).
+  The app has a Pi page (one-click install, demo commands) instead of the in-window agent, which was removed with
+  the `nitaq agent` command. Linux: the app window opens in its own browser profile with the person's Chromium-family
+  browser (on Hyprland/CachyOS it never appeared before); Ctrl+C stops it quietly. Guard: a relative `.env` in a
+  command (found by running the Claude Code hook in a real session for the first time), destinations built at run
+  time get their own rule, and the local Gateway guards remote MCP servers too (`--upstream-url`).
+
 - **Hosted Nitaq MCP server on the website (byhamo.bond/connect/).** One button makes a connector link
   (`/mcp/<secret>`, MCP Streamable HTTP) for Claude / ChatGPT / Gemini custom connectors; nothing to install.
   Same two layers as `nitaq gateway`, in JavaScript (`cloud/lib/guard.js`, a port of `guard.py` on the web app's

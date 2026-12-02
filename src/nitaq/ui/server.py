@@ -16,6 +16,7 @@ import hmac
 import json
 import os
 import secrets
+import sys
 import threading
 import time
 import traceback
@@ -81,8 +82,6 @@ class App:
         self.token = secrets.token_urlsafe(32)
         self._lock = threading.Lock()
         self._cache = None
-        self._agent = None
-        self._llm = None                  # tests put a scripted model here
         self.last_ping = 0.0
         self._update = None               # result of the background update check
         self._update_fetch = None         # tests put a fake GitHub answer here
@@ -272,7 +271,7 @@ class App:
         return out
 
     def _demo_skills(self) -> list[dict]:
-        """The terminal agent's demo folder, scanned live (two small files)."""
+        """The demo folder for the Pi before/after demo, scanned live (two small files)."""
         from nitaq.redact import display_path
         from nitaq_bench.skillscan.scanner import scan_path
         out = []
@@ -425,62 +424,61 @@ class App:
             raise Refused(409, "the gateway is not running")
         return r
 
-    # -- the terminal agent inside the window -------------------------------------------------
-    def _session(self):
-        if self._agent is None:
-            raise Refused(409, "start the agent first")
-        return self._agent
-
-    def agent_start(self, body: dict) -> dict:
-        from nitaq.ui.agent_bridge import AgentSession
-        lang = "en" if body.get("lang") == "en" else "ar"
-        if self._agent is None or body.get("reset") or self._agent.ui.lang != lang:
-            if self._agent is not None and self._agent.busy:
-                raise Refused(409, "the agent is busy")
-            try:
-                self._agent = AgentSession(self.home, lang, llm=self._llm)
-            except LookupError as exc:
-                raise Refused(400, str(exc)) from exc
-        return self._agent.since(0)
-
+    # -- Gemini key (for the Pi demo) and Pi ------------------------------------------------------
     def settings(self) -> dict:
-        from nitaq.agent.gemini import find_key, key_file
-        from nitaq.redact import display_path
+        from nitaq.keys import find_key, key_file
         key = find_key(self.home / "nitaq-demo")
         return {"version": __version__, "key_set": bool(key), "key_hint": ("…" + key[-4:]) if key else "",
                 "key_file": _short(key_file(), self.home), "data_dir": "~/.nitaq", "demo_dir": "~/nitaq-demo",
                 "repo": "https://github.com/fernata-dev/Nitaq", "site": "https://byhamo.bond",
                 "releases": "https://github.com/fernata-dev/Nitaq/releases/latest"}
 
-    def agent_key_remove(self, body: dict) -> dict:
-        from nitaq.agent.gemini import key_file
+    def key_remove(self, body: dict) -> dict:
+        from nitaq.keys import key_file
         try:
             key_file().unlink()
         except FileNotFoundError:
             pass
-        self._agent = None
         return {"removed": True}
 
-    def agent_key(self, body: dict) -> dict:
-        """Save the Gemini API key from the window (same private file as `nitaq agent --set-key`)."""
-        from nitaq.agent.gemini import save_key
+    def key_save(self, body: dict) -> dict:
+        """Save the Gemini API key from the window (a private file on this computer; used by `nitaq pi run`)."""
+        from nitaq.keys import save_key
         key = str(body.get("key", "")).strip()
         if not (20 <= len(key) <= 200) or any(c.isspace() for c in key):
             raise Refused(400, "that does not look like a Gemini API key")
         save_key(key)
         return {"saved": True}
 
-    def agent_send(self, body: dict) -> dict:
-        ok = self._session().send(str(body.get("text", ""))[:4000])
-        if not ok:
-            raise Refused(409, "the agent is busy")
-        return {"ok": True}
+    def pi(self) -> dict:
+        """Is the Pi coding agent here, and is Nitaq in front of its tools?"""
+        import shutil
+        from nitaq import pi as P
+        d = P.ext_dir(self.home)
+        installed = (d / "index.js").is_file()
+        current = installed and (d / "index.js").read_text(encoding="utf-8") == P.extension_source()
+        demo = self.home / "nitaq-demo"
+        return {"pi_found": bool(shutil.which("pi")), "installed": installed, "current": current,
+                "path": _short(d, self.home), "demo": demo.is_dir(), "demo_path": "~/nitaq-demo"}
 
-    def agent_events(self, body: dict) -> dict:
-        return self._session().since(int(body.get("since") or 0))
+    def pi_install(self, body: dict) -> dict:
+        import contextlib
+        import io
+        from nitaq import pi as P
+        with contextlib.redirect_stdout(io.StringIO()):
+            P.install(self.home)
+        from nitaq.demo_folder import init_demo
+        if not (self.home / "nitaq-demo").is_dir():
+            init_demo(self.home / "nitaq-demo")
+        return self.pi()
 
-    def agent_answer(self, body: dict) -> dict:
-        return {"ok": self._session().answer(bool(body.get("yes")))}
+    def pi_uninstall(self, body: dict) -> dict:
+        import contextlib
+        import io
+        from nitaq import pi as P
+        with contextlib.redirect_stdout(io.StringIO()):
+            P.uninstall(self.home)
+        return self.pi()
 
     def ping(self) -> dict:
         self.last_ping = time.time()
@@ -541,20 +539,18 @@ class App:
                 "ok": all(ok for _, ok, _, e in rows if e)}
 
     def demo_init(self, body: dict) -> dict:
-        from nitaq.agent.app import init_demo
+        from nitaq.demo_folder import init_demo
         init_demo(self.home / "nitaq-demo")
         return {"created": "~/nitaq-demo"}
 
 
 ROUTES_GET = {"/api/status": "status", "/api/activity": "activity", "/api/console": "console", "/api/gateway": "gateway",
-              "/api/ping": "ping", "/api/settings": "settings", "/api/update": "update_get"}
+              "/api/ping": "ping", "/api/settings": "settings", "/api/update": "update_get", "/api/pi": "pi"}
 ROUTES_POST = {"/api/scan": "scan", "/api/protect/plan": "plan", "/api/protect/apply": "apply",
                "/api/restore/plan": "restore_plan", "/api/restore/apply": "restore", "/api/policy": "save_policy",
                "/api/policy/check": "check", "/api/gateway/start": "gateway_start", "/api/gateway/stop": "gateway_stop",
                "/api/gateway/act": "gateway_act", "/api/demo/init": "demo_init",
-               "/api/console/refresh": "console_refresh", "/api/agent/start": "agent_start", "/api/agent/send": "agent_send",
-               "/api/agent/events": "agent_events", "/api/agent/answer": "agent_answer",
-               "/api/agent/key": "agent_key", "/api/agent/key/remove": "agent_key_remove",
+               "/api/console/refresh": "console_refresh", "/api/key": "key_save", "/api/key/remove": "key_remove", "/api/pi/install": "pi_install", "/api/pi/uninstall": "pi_uninstall",
                "/api/update/check": "update_check", "/api/update/apply": "update_apply", "/api/doctor": "doctor",
                "/api/report": "report"}
 
@@ -639,36 +635,102 @@ def make_server(app: App, port: int = 0) -> ThreadingHTTPServer:
     return srv
 
 
+CHROMIUM = ("brave", "brave-browser", "brave-browser-stable", "chromium", "chromium-browser", "google-chrome-stable",
+            "google-chrome", "microsoft-edge-stable", "microsoft-edge", "vivaldi-stable", "vivaldi", "msedge", "chrome")
+_FAMILY = (("brave", ("brave", "brave-browser", "brave-browser-stable")), ("chromium", ("chromium", "chromium-browser")),
+           ("chrome", ("google-chrome-stable", "google-chrome")), ("edge", ("microsoft-edge-stable", "microsoft-edge")),
+           ("vivaldi", ("vivaldi-stable", "vivaldi")))
+LAST_WINDOW = None                                        # the browser process of the last app window (Linux/macOS/Windows)
+
+
+def _which_family(name: str) -> str | None:
+    import shutil
+    name = name.lower()
+    for key, exes in _FAMILY:
+        if key in name:
+            for e in exes:
+                if shutil.which(e):
+                    return shutil.which(e)
+    return None
+
+
+def _preferred_browser() -> str | None:
+    """Linux: the person's default browser if it is Chromium-family, else a Chromium-family browser already running."""
+    import subprocess
+    if not sys.platform.startswith("linux"):
+        return None
+    try:
+        desk = subprocess.run(["xdg-settings", "get", "default-web-browser"], capture_output=True, text=True, timeout=3).stdout
+        exe = _which_family(desk)
+        if exe:
+            return exe
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        for d in Path("/proc").iterdir():
+            if d.name.isdigit():
+                try:
+                    comm = (d / "comm").read_text(encoding="utf-8", errors="replace").strip()
+                except OSError:
+                    continue
+                if comm in ("brave", "chrome", "chromium", "msedge", "vivaldi-bin"):
+                    exe = _which_family(comm.replace("msedge", "edge").replace("vivaldi-bin", "vivaldi"))
+                    if exe:
+                        return exe
+    except OSError:
+        pass
+    return None
+
+
 def _app_browser() -> str | None:
     """A Chromium-family browser that can open a page as its own app window (--app=URL)."""
     import shutil
-    names = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "brave", "brave-browser",
-             "microsoft-edge", "microsoft-edge-stable", "vivaldi", "msedge", "chrome")
-    for n in names:
+    pref = _preferred_browser()
+    if pref:
+        return pref
+    for n in CHROMIUM:
         exe = shutil.which(n)
         if exe:
             return exe
     for cand in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
                  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                 "/Applications/Chromium.app/Contents/MacOS/Chromium",
                  os.path.expandvars(r"%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"),
                  os.path.expandvars(r"%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"),
                  os.path.expandvars(r"%ProgramFiles%\Google\Chrome\Application\chrome.exe"),
-                 os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe")):
+                 os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe"),
+                 os.path.expandvars(r"%ProgramFiles%\BraveSoftware\Brave-Browser\Application\brave.exe"),
+                 os.path.expandvars(r"%LocalAppData%\BraveSoftware\Brave-Browser\Application\brave.exe")):
         if os.path.isfile(cand):
             return cand
     return None
 
 
-def open_window(url: str) -> str:
-    """Open the control center in its own app window if possible, otherwise in the default browser."""
+def open_window(url: str, home: Path | None = None) -> str:
+    """Open the control center in its own app window if possible, otherwise in the default browser.
+
+    The window uses its own small browser profile (~/.nitaq/app-window): it never mixes with the person's browser
+    session, never shows first-run or sign-in screens, and is a separate process the app can watch."""
     import subprocess
+    global LAST_WINDOW
+    LAST_WINDOW = None
     exe = _app_browser()
     if exe:
+        prof = Path(home or Path.home()) / ".nitaq" / "app-window"
         try:
-            subprocess.Popen([exe, f"--app={url}", "--window-size=1440,920"], stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
-                             **({"start_new_session": True} if os.name != "nt" else {}))
+            prof.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            prof = None
+        args = [exe, f"--app={url}", "--window-size=1440,920", "--no-first-run", "--no-default-browser-check",
+                "--disable-sync", "--class=Nitaq", "--name=Nitaq"]
+        if prof:
+            args.append(f"--user-data-dir={prof}")
+        if sys.platform.startswith("linux") and os.environ.get("WAYLAND_DISPLAY"):
+            args.append("--ozone-platform-hint=auto")
+        try:
+            LAST_WINDOW = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
+                                           **({"start_new_session": True} if os.name != "nt" else {}))
             return "app window"
         except OSError:
             pass
